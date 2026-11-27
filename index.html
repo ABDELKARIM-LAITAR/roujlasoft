@@ -837,9 +837,9 @@ const iconHTML=(sw)=>{
             const openSide = isAff || sideAll;
             const dlUrl = (!isAff && window.__dlUrl) ? window.__dlUrl({name: name}) : null;
             if (isAff) {
-                speak('OK, you can purchase ' + name + ' with confidence from the displayed page.', 'en-US');
+                if (window.__speakEn) window.__speakEn('OK, you can purchase ' + name + ' with confidence from the displayed page.');
             } else {
-                speak('OK, starting download ' + name + '.', 'en-US');
+                if (window.__speakEn) window.__speakEn('OK, starting download ' + name + '.');
             }
             tile.classList.add('downloading-tile');
             showToast(isAff ? `Opening ${name} (affiliate link)...` : (sideAll ? `Opening official page for ${name}...` : `Starting download for ${name}...`));
@@ -1103,7 +1103,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contai
   const lev2 = document.getElementById('ck2Lever');
   const lockIc2 = document.getElementById('ck2LockIc');
   if (!ck2 || !slot2) return;
-  function speakEn(t){ try { const s = window.speechSynthesis; if(!s) return; s.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; const vs = s.getVoices(); const v = vs.find(x=>x.lang==='en-US') || vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith('en')); if(v) u.voice = v; s.speak(u); } catch(e){} }
+  window.__speakEn = function(t){ try { const s = window.speechSynthesis; if(!s) return; s.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; const vs = s.getVoices(); const v = vs.find(x=>x.lang==='en-US') || vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith('en')); if(v) u.voice = v; s.speak(u); } catch(e){} };
+  const speakEn = window.__speakEn;
   function clunk2(){ try { const c = window.__audioCtx || (window.__audioCtx = new (window.AudioContext||window.webkitAudioContext)()); if(c.state==='suspended') c.resume(); const t=c.currentTime, o=c.createOscillator(), g=c.createGain(); o.type='square'; o.frequency.setValueAtTime(220,t); o.frequency.exponentialRampToValueAtTime(80,t+.12); g.gain.setValueAtTime(.18,t); g.gain.exponentialRampToValueAtTime(.001,t+.16); o.connect(g).connect(c.destination); o.start(t); o.stop(t+.17); } catch(e){} }
   function setMode2(on){
     if (on === window.__sideAll) return;

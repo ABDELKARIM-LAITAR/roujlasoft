@@ -852,16 +852,22 @@ const iconHTML=(sw)=>{
             setTimeout(() => {
                 if (openSide) {
                     var _wo=window.open(url, '_blank'); if(_wo)_wo.opener=null;
-                } else if (dlUrl) {
-                    const a = document.createElement('a');
-                    a.href = dlUrl;
-                    a.download = '';
-                    a.rel = 'noopener';
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
                 } else {
-                    window.location.href = url;
+                    // Direct (no side page, main page stays): use a hidden iframe so the
+                    // main page is never closed/navigated. Fall back to a new tab if the
+                    // target refuses to be framed (X-Frame-Options).
+                    const target = dlUrl || url;
+                    const ifr = document.createElement('iframe');
+                    ifr.style.cssText = 'position:fixed;width:0;height:0;border:0;opacity:0;pointer-events:none;';
+                    ifr.setAttribute('aria-hidden', 'true');
+                    let done = false;
+                    const cleanup = () => { if (done) return; done = true; try { ifr.remove(); } catch(e){} };
+                    ifr.onload = () => { setTimeout(cleanup, 3000); };
+                    ifr.onerror = () => { cleanup(); try { var _wo=window.open(target, '_blank'); if(_wo)_wo.opener=null; } catch(e){} };
+                    ifr.src = target;
+                    document.body.appendChild(ifr);
+                    // Fallback in case onload never fires (cross-origin blocked).
+                    setTimeout(() => { if (!done) { cleanup(); try { var _wo=window.open(target, '_blank'); if(_wo)_wo.opener=null; } catch(e){} } }, 2500);
                 }
                 setTimeout(() => {
                     tile.classList.remove('downloading-tile');

@@ -41,6 +41,17 @@
     window.AFFILIATE={
       /* 'Norton 360':'https://example.com/your-tracking-link', */
     };
+    /* DIRECT DOWNLOAD LINKS: paste a direct file URL to download as a file instead of opening the official page. */
+    window.DL={
+      /* Direct download URLs. Add more here as 'Program name':'https://...'. These are version-pinned; update when a new version ships. */
+      'VLC':'https://get.videolan.org/vlc/3.0.24/win64/vlc-3.0.24-win64.exe',
+      '7-Zip':'https://www.7-zip.org/a/7z2408-x64.exe',
+      'Notepad++':'https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.6.9/npp.8.6.9.Installer.x64.exe',
+      'Rufus':'https://github.com/pbatard/rufus/releases/download/v4.6/rufus-4.6.exe',
+      'ShareX':'https://github.com/ShareX/ShareX/releases/download/v16.1.0/ShareX-16.1.0-setup.exe',
+      'HandBrake':'https://github.com/HandBrake/HandBrake/releases/download/1.8.2/HandBrake-1.8.2-x86_64-Win_GUI.exe',
+    };
+    window.__dlUrl=function(it){return (window.DL&&window.DL[it.name])||null;};
     window.__affUrl=function(it){return (window.AFFILIATE&&window.AFFILIATE[it.name])||it.url;};
     </script>
     <!-- Tailwind CSS CDN -->
@@ -824,6 +835,7 @@ const iconHTML=(sw)=>{
             if (window.__bulk) { window.__toggleSel(tile); return; }
             const sideAll = !!window.__sideAll;
             const openSide = isAff || sideAll;
+            const dlUrl = (!isAff && window.__dlUrl) ? window.__dlUrl({name: name}) : null;
             if (isAff) {
                 speak('OK, you can purchase ' + name + ' with confidence from the displayed page.', 'en-US');
             } else {
@@ -835,6 +847,14 @@ const iconHTML=(sw)=>{
             setTimeout(() => {
                 if (openSide) {
                     var _wo=window.open(url, '_blank'); if(_wo)_wo.opener=null;
+                } else if (dlUrl) {
+                    const a = document.createElement('a');
+                    a.href = dlUrl;
+                    a.download = '';
+                    a.rel = 'noopener';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
                 } else {
                     window.location.href = url;
                 }

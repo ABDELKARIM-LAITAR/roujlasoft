@@ -43,13 +43,18 @@
     };
     /* DIRECT DOWNLOAD LINKS: paste a direct file URL to download as a file instead of opening the official page. */
     window.DL={
-      /* Direct download URLs. Add more here as 'Program name':'https://...'. These are version-pinned; update when a new version ships. */
-      'VLC':'https://get.videolan.org/vlc/3.0.24/win64/vlc-3.0.24-win64.exe',
-      '7-Zip':'https://www.7-zip.org/a/7z2408-x64.exe',
-      'Notepad++':'https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.6.9/npp.8.6.9.Installer.x64.exe',
-      'Rufus':'https://github.com/pbatard/rufus/releases/download/v4.6/rufus-4.6.exe',
-      'ShareX':'https://github.com/ShareX/ShareX/releases/download/v16.1.0/ShareX-16.1.0-setup.exe',
-      'HandBrake':'https://github.com/HandBrake/HandBrake/releases/download/1.8.2/HandBrake-1.8.2-x86_64-Win_GUI.exe',
+      /* Direct download URLs. Prefer "latest" redirect URLs (stable) over version-pinned ones. Add more as 'Program name':'https://...'. */
+      'VLC':'https://get.videolan.org/vlc/last/win64/vlc-win64.exe',
+      '7-Zip':'https://www.7-zip.org/a/7z-x64.exe',
+      'Notepad++':'https://github.com/notepad-plus-plus/notepad-plus-plus/releases/latest/download/npp.x64.Installer.exe',
+      'Rufus':'https://github.com/pbatard/rufus/releases/latest/download/rufus.exe',
+      'ShareX':'https://github.com/ShareX/ShareX/releases/latest/download/ShareX-setup.exe',
+      'HandBrake':'https://github.com/HandBrake/HandBrake/releases/latest/download/HandBrake.exe',
+      'Google Chrome':'https://dl.google.com/chrome/install/latest/GoogleChromeStandaloneSetup64.exe',
+      'Mozilla Firefox':'https://download.mozilla.org/?product=firefox-latest&os=win64&lang=en-US',
+      'Brave Browser':'https://laptop-updates.brave.com/latest/winx64',
+      'Microsoft Edge':'https://msedgesetup.azureedge.net/latest/MicrosoftEdgeSetup.exe',
+      'Vivaldi':'https://downloads.vivaldi.com/stable/Vivaldi.x64.exe',
     };
     window.__dlUrl=function(it){return (window.DL&&window.DL[it.name])||null;};
     window.__affUrl=function(it){return (window.AFFILIATE&&window.AFFILIATE[it.name])||it.url;};

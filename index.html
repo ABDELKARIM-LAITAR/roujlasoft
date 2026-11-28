@@ -714,64 +714,211 @@
         .pk-b:hover,.pk-b:focus-visible{transform:translateY(-12px) scale(1.04);filter:brightness(1.12);outline:none}
         .his-i.en{direction:ltr;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.85}
         .his-i.en h4{font-size:16px}
+
+        /* ================= 2026 TOP UI REDESIGN =================
+           One cohesive glass header: brand, live status, tool cluster,
+           segmented section tabs, sound meter and both levers.
+           All existing IDs, handlers and behaviors are preserved. */
+        :root{
+            --rh-line:rgba(15,23,42,.09);
+            --rh-line2:rgba(15,23,42,.16);
+            --rh-ink:#0f172a;
+            --rh-mut:#64748b;
+            --rh-glass:rgba(255,255,255,.84);
+            --rh-btn:linear-gradient(180deg,#ffffff,#f1f5f9);
+            --rh-soft:rgba(241,245,249,.92);
+        }
+        html.dark{
+            --rh-line:rgba(148,163,184,.14);
+            --rh-line2:rgba(148,163,184,.26);
+            --rh-ink:#e2e8f0;
+            --rh-mut:#94a3b8;
+            --rh-glass:rgba(8,15,28,.86);
+            --rh-btn:linear-gradient(180deg,rgba(30,41,59,.92),rgba(15,23,42,.92));
+            --rh-soft:rgba(15,23,42,.66);
+        }
+        .rh-header{position:sticky;top:0;z-index:40;background:var(--rh-glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid var(--rh-line);box-shadow:0 20px 44px -32px rgba(2,6,23,.75);transition:background .3s,border-color .3s}
+        html.dark .rh-header{box-shadow:0 20px 48px -30px #000}
+        .rh-header:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#10b981,#22d3ee 42%,#0ea5e9 68%,#f59e0b);opacity:.9;pointer-events:none}
+        .rh-shell{max-width:80rem;margin:0 auto;padding:0 20px}
+        .rh-top{display:flex;align-items:center;gap:12px;min-height:64px}
+        .rh-brand{display:flex;align-items:center;gap:10px;padding:4px 2px;border:0;background:none;border-radius:12px;cursor:pointer;text-align:left;flex:0 0 auto}
+        .rh-brand:focus-visible{outline:2px solid #10b981;outline-offset:3px}
+        .rh-logo{position:relative;width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:19px;color:#fff;background:linear-gradient(145deg,#34d399,#0d9488 55%,#0f766e);box-shadow:0 9px 20px -9px rgba(13,148,136,.95),inset 0 1px 0 rgba(255,255,255,.45)}
+        .rh-logo:after{content:"";position:absolute;inset:3px;border-radius:10px;border:1px solid rgba(255,255,255,.24);pointer-events:none}
+        .rh-brandtext{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+        .rh-name{font-size:20px;font-weight:800;letter-spacing:-.025em;color:var(--rh-ink);white-space:nowrap}
+        .rh-name em{font-style:normal;font-weight:800;background:linear-gradient(120deg,#059669,#0d9488 55%,#0ea5e9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+        html.dark .rh-name em{background:linear-gradient(120deg,#34d399,#2dd4bf 55%,#38bdf8);-webkit-background-clip:text;background-clip:text}
+        .rh-tag{margin-top:3px;font:600 9.5px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--rh-mut);white-space:nowrap}
+        .rh-status{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+        .rh-statusbox{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 12px;border-radius:999px;border:1px solid var(--rh-line);background:var(--rh-soft)}
+        .rh-live{display:inline-flex;align-items:center;gap:6px;font:800 9.5px/1 ui-monospace,Consolas,monospace;letter-spacing:.16em;color:#047857}
+        html.dark .rh-live{color:#6ee7b7}
+        .rh-live i{width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18);animation:rhPulse 2.4s ease-in-out infinite}
+        @keyframes rhPulse{0%,100%{opacity:1}50%{opacity:.3}}
+        .rh-clock{font:600 10.5px/1 ui-monospace,Consolas,monospace;color:var(--rh-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .rh-disc{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px dashed var(--rh-line2);background:transparent;color:var(--rh-mut);font:600 10.5px/1 'Inter',sans-serif;cursor:pointer;white-space:nowrap;transition:.18s}
+        .rh-disc i{font-size:11px;color:#d97706}
+        .rh-disc:hover{border-color:rgba(245,158,11,.65);color:#b45309;background:rgba(245,158,11,.08)}
+        html.dark .rh-disc:hover{color:#fbbf24}
+        .rh-tools{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:auto}
+        .rh-tools>button{width:38px;height:38px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0!important;border-radius:12px;border:1px solid var(--rh-line);background:var(--rh-btn);color:#334155;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.65);transition:transform .18s,border-color .18s,color .18s,box-shadow .18s}
+        html.dark .rh-tools>button{color:#cbd5e1;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+        .rh-tools>button:hover{transform:translateY(-1px);border-color:rgba(16,185,129,.55);color:#047857;box-shadow:0 10px 20px -14px rgba(16,185,129,.9)}
+        html.dark .rh-tools>button:hover{color:#6ee7b7;border-color:rgba(52,211,153,.5)}
+        .rh-tools>button:focus-visible{outline:2px solid #10b981;outline-offset:2px}
+        #lgBtn,#qBtn{width:38px!important;height:38px!important;margin:0!important;border-radius:12px!important;border:1px solid var(--rh-line)!important;background:var(--rh-btn)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)!important;transition:transform .18s,border-color .18s,color .18s!important}
+        #lgBtn:hover,#qBtn:hover{transform:translateY(-1px);border-color:rgba(16,185,129,.55)!important}
+        #lgBtn{font:800 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.1em;color:#0f766e!important}
+        html.dark #lgBtn{color:#6ee7b7!important}
+        #qBtn{font:800 16px/1 ui-monospace,Consolas,monospace;color:#b45309!important}
+        html.dark #qBtn{color:#fbbf24!important}
+        #hisBtn{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:38px!important;height:38px!important;border-radius:12px!important;font:800 10px/1 ui-monospace,Consolas,monospace!important;letter-spacing:.06em;color:#b45309!important;background:linear-gradient(180deg,#fffbeb,#fef3c7)!important;border:1px solid rgba(245,158,11,.45)!important;animation:none!important;cursor:pointer}
+        html.dark #hisBtn{color:#fbbf24!important;background:linear-gradient(180deg,rgba(120,53,15,.5),rgba(69,26,3,.55))!important;border-color:rgba(245,158,11,.35)!important}
+        #hisBtn:hover{border-color:#f59e0b!important;color:#92400e!important}
+        #sirenBtn{width:38px!important;height:38px!important;margin:0!important;padding:0!important;border-radius:12px!important;border:1px solid var(--rh-line)!important;display:inline-flex;align-items:center;justify-content:center;animation:none!important;background:var(--rh-btn)!important;cursor:pointer}
+        #sirenBtn svg{width:22px!important;height:22px!important;display:block}
+        #sirenBtn .sr-dome{animation:none!important;fill:#0ea5e9}
+        #themeToggle{width:38px!important;height:38px!important;padding:0!important;margin:0!important;border-radius:12px!important;border:1px solid var(--rh-line)!important;display:inline-flex;align-items:center;justify-content:center;background:var(--rh-btn)!important;color:#b45309!important;cursor:pointer;transition:.18s}
+        html.dark #themeToggle{color:#fbbf24!important}
+        #themeToggle:hover{transform:translateY(-1px);border-color:rgba(245,158,11,.55)!important;color:#92400e!important}
+        #themeIcon{font-size:16px!important;transform:none!important}
+        #themeIcon:before{content:"\f186"}
+        html.dark #themeIcon:before{content:"\f185"}
+        .rh-bottom{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 0 8px;border-top:1px solid var(--rh-line);overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+        .rh-bottom::-webkit-scrollbar{display:none}
+        .rh-tabs{display:flex;align-items:center;gap:3px;padding:3px;border-radius:14px;border:1px solid var(--rh-line);background:var(--rh-soft);flex:0 0 auto}
+        .rh-tab{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 13px;border:0;border-radius:11px;background:transparent;color:#475569;font:700 12.5px/1 'Inter',sans-serif;cursor:pointer;white-space:nowrap;transition:.18s}
+        html.dark .rh-tab{color:#cbd5e1}
+        .rh-tab i{font-size:15px}
+        .rh-tab .fa-windows{color:#2563eb}
+        .rh-tab .fa-tags{color:#d97706}
+        .rh-tab:hover{background:var(--rh-btn);color:var(--rh-ink);box-shadow:0 8px 18px -14px rgba(2,6,23,.6)}
+        html.dark .rh-tab:hover{background:rgba(51,65,85,.8);color:#fff}
+        .rh-tab:focus-visible{outline:2px solid #10b981;outline-offset:1px}
+        .rh-tab.rh-deals{color:#b45309}
+        html.dark .rh-tab.rh-deals{color:#fbbf24}
+        .rh-tab.rh-deals:hover{background:rgba(245,158,11,.12);color:#92400e}
+        html.dark .rh-tab.rh-deals:hover{background:rgba(245,158,11,.14);color:#fcd34d}
+        .rh-spacer{flex:1 1 auto}
+        .rh-meter{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:0 2px}
+        .rh-meter>span{font:800 8.5px/1 ui-monospace,Consolas,monospace;letter-spacing:.18em;color:var(--rh-mut)}
+        #vuBtn{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:88px!important;height:22px!important;display:grid!important;grid-template-columns:repeat(10,1fr)!important;gap:3px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;cursor:default}
+        #vuBtn i{display:block;height:100%!important;border-radius:4px;background-color:#facc15;background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(0,0,0,.14));box-shadow:0 0 6px rgba(250,204,21,.32);transition:background-color .06s linear,box-shadow .06s linear}
+        .rh-levers{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+        .rh-lever{display:flex;align-items:center;gap:8px}
+        .rh-ll{font:800 8.5px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--rh-mut);text-align:right;white-space:nowrap}
+        .rh-ll b{display:block;color:var(--rh-ink);font-weight:800}
+        #ck{gap:7px;transform:none!important;transform-origin:center}
+        #ck2{flex-direction:row!important;align-items:center!important;gap:7px!important}
+        #ckSlot,#ck2Slot{width:36px!important;height:64px!important;border-radius:11px!important;box-shadow:inset 0 2px 6px rgba(2,6,23,.8),inset 0 0 0 1px rgba(148,163,184,.22),0 1px 0 rgba(255,255,255,.1)!important}
+        #ckSlot{background:linear-gradient(180deg,#111c2f,#1e293b)!important}
+        #ck2Slot{background:linear-gradient(180deg,#2a0b0b,#3b1e1e)!important}
+        #ckSlot:before,#ck2Slot:before{width:3px!important;background:linear-gradient(#020617,#334155)!important;border-radius:2px}
+        #ck2Slot:before{background:linear-gradient(#1a0505,#4c1d1d)!important}
+        #ckLever,#ck2Lever{animation:none!important;border-radius:8px!important;box-shadow:0 3px 6px rgba(2,6,23,.55),inset 0 1px 0 rgba(255,255,255,.55)!important}
+        #ckLever{background:linear-gradient(180deg,#f8fafc,#cbd5e1 55%,#94a3b8)!important}
+        #ck.on #ckLever{background:linear-gradient(180deg,#86efac,#22c55e 55%,#15803d)!important;box-shadow:0 3px 9px rgba(22,163,74,.5),inset 0 1px 0 rgba(255,255,255,.55)!important}
+        #ck2Lever{background:linear-gradient(180deg,#fca5a5,#ef4444 55%,#b91c1c)!important}
+        #ck2.on #ck2Lever{background:linear-gradient(180deg,#fda4af,#f43f5e 55%,#be123c)!important;box-shadow:0 3px 9px rgba(244,63,94,.45),inset 0 1px 0 rgba(255,255,255,.5)!important}
+        #ckLock,#ck2Lock{width:26px!important;height:26px!important;border-radius:9px!important;font-size:11px!important;background:#0f172a!important;border:1px solid rgba(148,163,184,.4)!important;animation:none!important;color:#f87171!important}
+        #ck.on #ckLock{color:#4ade80!important;border-color:rgba(74,222,128,.6)!important;box-shadow:0 0 0 3px rgba(74,222,128,.12)}
+        #ck2Lock{color:#fca5a5!important;border-color:rgba(248,113,113,.5)!important}
+        #ck2.on #ck2Lock{color:#fecaca!important;border-color:rgba(248,113,113,.8)!important;box-shadow:0 0 0 3px rgba(248,113,113,.14)}
+        #ckOk,#ckInst{font:800 10px/1 ui-monospace,Consolas,monospace!important;letter-spacing:.05em;height:32px;padding:0 10px!important;border-radius:10px!important;border-width:1px!important;box-shadow:none!important}
+        #ckOk{background:linear-gradient(180deg,#4ade80,#16a34a)!important;border-color:#15803d!important;color:#052e16!important}
+        #ckInst{background:linear-gradient(180deg,#38bdf8,#0284c7)!important;border-color:#0369a1!important;color:#f0f9ff!important}
+        #ckOk:active,#ckInst:active{transform:translateY(1px)!important;box-shadow:none!important}
+        #lgBtn,#qBtn,#hisBtn,#sirenBtn,#sirenBtn .sr-dome,#ckLever,#ck2Lever,#ckLock,#ck2Lock{animation:none!important}
+        #windowsSection,#macSection,#discountsSection{scroll-margin-top:156px}
+        /* Cohesion pass: disclosure + search row */
+        #affBanner{border-width:1px;border-color:rgba(245,158,11,.42);border-radius:16px;background:linear-gradient(120deg,rgba(255,251,235,.95),rgba(254,243,199,.55));box-shadow:0 14px 34px -30px rgba(180,83,9,.8)}
+        html.dark #affBanner{background:linear-gradient(120deg,rgba(120,53,15,.28),rgba(69,26,3,.2));border-color:rgba(245,158,11,.32)}
+        #searchInput{border-width:1px;border-radius:14px;box-shadow:0 14px 34px -30px rgba(2,6,23,.8)}
+        #searchInput:focus{border-color:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.13),0 14px 34px -28px rgba(2,6,23,.7)}
+        #categorySelect{border-width:1px;border-radius:14px;border-color:rgba(16,185,129,.5)}
+        @media(max-width:1180px){.rh-disc{display:none}}
+        @media(max-width:1024px){#vuBtn{width:66px!important}}
+        @media(max-width:1000px){.rh-ll{display:none}.rh-bottom{flex-wrap:wrap}}
+        @media(max-width:900px){
+            .rh-status{display:none}
+            .rh-clock{display:none}
+            .rh-top{min-height:58px}
+            .rh-logo{width:34px;height:34px;border-radius:11px;font-size:16px}
+            .rh-name{font-size:18px}
+            .rh-tools>button,#hisBtn,#sirenBtn,#themeToggle{width:34px!important;height:34px!important}
+            #windowsSection,#macSection,#discountsSection{scroll-margin-top:150px}
+        }
+        @media(max-width:760px){
+            .rh-shell{padding:0 10px}
+            .rh-bottom{gap:10px;padding:5px 0 7px}
+            .rh-spacer{display:none}
+            .rh-meter{display:none}
+            .rh-levers{margin-left:auto;gap:10px}
+            .rh-ll{display:none}
+            .rh-tab{height:32px;padding:0 10px;font-size:12px}
+        }
+        @media(max-width:560px){
+            .rh-name{font-size:16px}
+            .rh-tag{display:none}
+            .rh-tools{gap:4px}
+            .rh-tools>button,#hisBtn,#sirenBtn,#themeToggle{width:32px!important;height:32px!important;border-radius:10px!important}
+            .rh-tab span{display:none}
+            .rh-tab{padding:0 11px}
+            .rh-tab i{font-size:16px}
+        }
+        @media(max-width:380px){
+            .rh-shell{padding:0 8px}
+            .rh-tools{gap:3px}
+            .rh-tools>button,#hisBtn,#sirenBtn,#themeToggle{width:30px!important;height:30px!important}
+            .rh-logo{width:30px;height:30px;font-size:14px;border-radius:10px}
+            .rh-name{font-size:15px}
+        }
     </style>
 </head>
 <body class="bg-white text-gray-800 dark:bg-slate-900 dark:text-gray-100 transition-colors duration-300 min-h-screen flex flex-col">
 
-    <!-- HEADER BAR -->
-    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-gray-200 dark:border-slate-800 shadow-sm transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            
-            <div class="flex items-center space-x-2 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 px-3 py-1.5 rounded-full border border-emerald-200 dark:border-emerald-800/60 text-xs sm:text-sm font-semibold shadow-sm">
-                <i class="fa-solid fa-shield-halved text-emerald-600 dark:text-emerald-400 text-base animate-pulse"></i>
-                <span class="hidden md:inline">Official Download Links (1024 Software)</span>
-            </div>
-
-            <div class="text-center flex flex-col items-center">
-                <div class="flex items-center space-x-2">
-                    <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-                        ROUJLA <span class="text-emerald-600 dark:text-emerald-400">soft</span>
-                    </h1>
-                </div>
-                <p class="text-[11px] text-gray-600 dark:text-gray-300 font-medium max-w-md leading-snug">
-                    <span class="block">We may earn a commission when you buy or subscribe through links on this site, at no extra cost to you. <button type="button" onclick="openInfo('disclosure')" class="underline font-bold text-emerald-600 dark:text-emerald-400">Details</button></span>
-                </p>
-                <div id="liveClock" class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
-                    Loading Date...
-                </div>
-            </div>
-
-            <div class="flex items-center space-x-3">
-                <button id="lgBtn" type="button" title="Voice language">EN</button><button id="sirenBtn" type="button" title="Choose site colors" aria-label="Choose site colors"><svg viewBox="0 0 42 42" aria-hidden="true"><path class="sr-dome" d="M11 29 L14.5 12 Q15 6.5 21 6.5 Q27 6.5 27.5 12 L31 29 Z" stroke="#0f172a" stroke-width="1"/><path d="M16.5 13 Q17.5 9.5 21 9" stroke="#fff" stroke-opacity=".65" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="8" y="28.5" width="26" height="5.5" rx="2" fill="#1f2937" stroke="#0f172a"/><rect x="6" y="33.5" width="30" height="4" rx="2" fill="#374151"/></svg></button><button id="qBtn" type="button" title="Help: how this site works">?</button><div id="ck" title="Bulk install / download lever"><div id="ckSlot" tabindex="0" role="switch" aria-checked="false" aria-label="Bulk mode lever"><div id="ckLever"></div></div><div id="ckLock"><i id="ckLockIc" class="fa-solid fa-lock"></i></div><button id="ckOk" type="button"><i class="fa-solid fa-lock-open"></i> OK <b id="ckCount">0</b></button><button id="ckInst" type="button" title="Direct Install: download one installer file that installs all selected programs"><i class="fa-solid fa-download"></i> DIRECT INSTALL <b id="ckInstN">0</b></button></div><div id="ck2" title="Side page mode lever"><div id="ck2Slot" tabindex="0" role="switch" aria-checked="false" aria-label="Side page mode lever"><div id="ck2Lever"></div></div><div id="ck2Lock"><i id="ck2LockIc" class="fa-solid fa-lock"></i></div></div>
-                <button id="themeToggle" class="p-2.5 rounded-xl bg-gray-100 dark:bg-slate-800 text-amber-600 dark:text-amber-400 hover:bg-gray-200 dark:hover:bg-slate-700 transition shadow-inner" title="Toggle Theme">
-                    <i id="themeIcon" class="fa-solid fa-chess-knight text-xl transform hover:rotate-12 transition-transform"></i>
+    <!-- HEADER BAR (2026 unified glass header) -->
+    <header class="rh-header">
+        <div class="rh-shell">
+            <div class="rh-top">
+                <button type="button" class="rh-brand" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="ROUJLA soft — back to top" aria-label="ROUJLA soft home">
+                    <span class="rh-logo"><i class="fa-solid fa-chess-knight"></i></span>
+                    <span class="rh-brandtext">
+                        <span class="rh-name">ROUJLA <em>soft</em></span>
+                        <span class="rh-tag">Official Download Links (1024 Software)</span>
+                    </span>
                 </button>
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-                    <i class="fa-solid fa-chess-knight text-2xl"></i>
+
+                <div class="rh-status">
+                    <div class="rh-statusbox">
+                        <span class="rh-live"><i></i>LIVE</span>
+                        <span id="liveClock" class="rh-clock">Loading Date...</span>
+                    </div>
+                    <button type="button" class="rh-disc" onclick="openInfo('disclosure')" title="We may earn a commission when you buy or subscribe through links on this site, at no extra cost to you."><i class="fa-solid fa-circle-info"></i> Affiliate links · Details</button>
+                </div>
+
+                <div class="rh-tools">
+                    <button id="lgBtn" type="button" title="Voice language">EN</button><button id="sirenBtn" type="button" title="Choose site colors" aria-label="Choose site colors"><svg viewBox="0 0 42 42" aria-hidden="true"><path class="sr-dome" d="M11 29 L14.5 12 Q15 6.5 21 6.5 Q27 6.5 27.5 12 L31 29 Z" stroke="#0f172a" stroke-width="1"/><path d="M16.5 13 Q17.5 9.5 21 9" stroke="#fff" stroke-opacity=".65" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="8" y="28.5" width="26" height="5.5" rx="2" fill="#1f2937" stroke="#0f172a"/><rect x="6" y="33.5" width="30" height="4" rx="2" fill="#374151"/></svg></button><button id="qBtn" type="button" title="Help: how this site works">?</button><button id="hisBtn" type="button" title="Our story">HIS</button><button id="themeToggle" type="button" title="Toggle Theme"><i id="themeIcon" class="fa-solid fa-chess-knight"></i></button>
+                </div>
+            </div>
+
+            <div class="rh-bottom">
+                <nav class="rh-tabs" aria-label="Jump to a section">
+                    <button type="button" class="rh-tab" onclick="scrollToOS('windowsSection')" title="Windows OS directory"><i class="fa-brands fa-windows"></i><span>Windows · 1024</span></button>
+                    <button type="button" class="rh-tab" onclick="scrollToOS('macSection')" title="macOS directory"><i class="fa-brands fa-apple"></i><span>macOS · 1024</span></button>
+                    <button type="button" class="rh-tab rh-deals" onclick="scrollToOS('discountsSection')" title="Exclusive discounts"><i class="fa-solid fa-tags"></i><span>Exclusive Discounts</span></button>
+                </nav>
+                <span class="rh-spacer"></span>
+                <div class="rh-meter" title="Sound meter"><span>AUDIO</span><button id="vuBtn" type="button" title="Sound meter" aria-label="Sound meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button></div>
+                <div class="rh-levers">
+                    <div class="rh-lever"><span class="rh-ll">Bulk<b>mode</b></span><div id="ck" title="Bulk install / download lever"><div id="ckSlot" tabindex="0" role="switch" aria-checked="false" aria-label="Bulk mode lever"><div id="ckLever"></div></div><div id="ckLock"><i id="ckLockIc" class="fa-solid fa-lock"></i></div><button id="ckOk" type="button"><i class="fa-solid fa-lock-open"></i> OK <b id="ckCount">0</b></button><button id="ckInst" type="button" title="Direct Install: download one installer file that installs all selected programs"><i class="fa-solid fa-download"></i> DIRECT INSTALL <b id="ckInstN">0</b></button></div></div>
+                    <div class="rh-lever"><div id="ck2" title="Side page mode lever"><div id="ck2Slot" tabindex="0" role="switch" aria-checked="false" aria-label="Side page mode lever"><div id="ck2Lever"></div></div><div id="ck2Lock"><i id="ck2LockIc" class="fa-solid fa-lock"></i></div></div><span class="rh-ll">Side<b>page</b></span></div>
                 </div>
             </div>
         </div>
     </header>
-
-    <!-- OS NAVIGATION BAR -->
-    <nav class="bg-gray-100 dark:bg-slate-800/60 border-b border-gray-200 dark:border-slate-700 py-2.5 sticky top-20 z-30 backdrop-blur-sm">
-            <button id="hisBtn" type="button" title="Our story">HIS</button>
-            <button id="vuBtn" type="button" title="Sound meter" aria-label="Sound meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
-        <div class="max-w-7xl mx-auto px-4 flex items-center justify-center space-x-4 sm:space-x-8 text-sm font-medium">
-            <button onclick="scrollToOS('windowsSection')" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 transition text-slate-700 dark:text-slate-200">
-                <i class="fa-brands fa-windows text-blue-500 text-lg"></i>
-                <span>Windows OS (1024 Apps)</span>
-            </button>
-            <button onclick="scrollToOS('macSection')" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 transition text-slate-700 dark:text-slate-200">
-                <i class="fa-brands fa-apple text-slate-800 dark:text-slate-100 text-lg"></i>
-                <span>macOS (1024 Apps)</span>
-            </button>
-            <button onclick="scrollToOS('discountsSection')" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-600 dark:text-amber-400 font-bold transition">
-                <i class="fa-solid fa-tags text-lg"></i>
-                <span>Exclusive Discounts</span>
-            </button>
-        </div>
-    </nav>
 
     <!-- MAIN CONTENT CONTAINER -->
     <main class="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8 py-8 flex-1 w-full">

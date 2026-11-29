@@ -481,10 +481,313 @@ window.LICENSE_TYPES=Object.assign(window.LICENSE_TYPES,{"google chrome": "FRE",
       "mpv": "https://laboratory.stolendata.net/~djinn/mpv_osx/mpv-arm64-0.40.0.tar.gz",
       "yEd": "https://www.yworks.com/resources/yed/demo/yEd-3.25.1_with-JRE21_arm64.dmg",
     };
+    window.DL_EXTRA={
+      "win": {
+      "Plex": "https://downloads.plex.tv/plex-media-server-new/1.43.5.11079-b3b13e506/windows/PlexMediaServer-1.43.5.11079-b3b13e506-x86_64.exe",
+      "Jellyfin": "https://repo.jellyfin.org/files/server/windows/stable/v12.4/amd64/jellyfin_12.4-amd64.zip",
+      "AIMP": "https://www.aimp.ru/?do=download.file&id=8",
+      "MusicBee": "https://www.videohelp.com/download/MusicBeePortable_3_6.zip",
+      "Clementine": "https://github.com/clementine-player/Clementine/releases/download/1.4.2-55-g4c062729d/ClementineSetup-1.4.2-55-g4c062729d.exe",
+      "Element": "https://packages.riot.im/desktop/update/win32/x64/element-desktop-1.12.36-full.nupkg",
+      "Rocket.Chat": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.4/rocketchat-4.19.4-win.exe",
+      "Webex": "https://binaries.webex.com/WebexTeamsDesktop-Windows-Gold/Webex.msi",
+      "ONLYOFFICE": "https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v10.0.0/DesktopEditors_x64.exe",
+      "WPS Office": "https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/12.2.0.21179/500.1001/WPSOffice_12.2.0.21179.exe",
+      "Foxit Reader": "https://cdn06.foxitsoftware.com/product/reader/desktop/win/2026.2.1/FoxitPDFReader202621_L10N_Setup_Prom_x64.exe",
+      "PDF-XChange Editor": "https://www.pdf-xchange.com/downloads/PXCEditor11_Portable_x64.zip?version=11.1.2.0",
+      "Sejda Desktop": "https://downloads.sejda-cdn.com/sejda-desktop_7.10.2_x64_portable.zip",
+      "PDFgear": "https://downloadfiles.pdfgear.com/releases/windows/pdfgear_setup_v3.0.1.exe",
+      "Krita": "https://download.kde.org/stable/krita/5.3.5/krita-x64-5.3.5-setup.exe",
+      "IrfanView": "https://www.irfanview.info/files/iview476_x64.zip",
+      "Proton Drive": "https://proton.me/download/drive/windows/3.1.0/x64/Proton%20Drive%20Setup%203.1.0.exe",
+      "Nextcloud": "https://github.com/nextcloud-releases/desktop/releases/download/v35.0.3/Nextcloud-35.0.3-x64.msi",
+      "Syncthing": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-windows-386-v2.1.7.zip",
+      "Cryptomator": "https://github.com/cryptomator/cryptomator/releases/download/1.19.7/Cryptomator-1.19.7-x64.msi",
+      "Seafile": "https://download.seadrive.org/seafile-9.0.15-en.msi",
+      "REAPER": "https://www.reaper.fm/files/7.x/reaper786_x64-install.exe",
+      "LMMS": "https://github.com/LMMS/lmms/releases/download/v1.2.2/lmms-1.2.2-win64.exe",
+      "Ocenaudio": "https://www.ocenaudio.com/downloads/index.php/ocenaudio_windows64.zip?version=v3.22.3",
+      "Olive": "https://olivevideoeditor.org/dl/Olive-1e3cf53-Windows-x86_64.zip",
+      "qBittorrent": "https://downloads.sourceforge.net/project/qbittorrent/qbittorrent-win32/qbittorrent-5.3.1/qbittorrent_5.3.1_x64_setup.exe",
+      "Free Download Manager": "https://files2.freedownloadmanager.org/6/latest/fdm_x64_setup.exe",
+      "aria2": "https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0-win-64bit-build1.zip",
+      "WebTorrent Desktop": "https://github.com/webtorrent/webtorrent-desktop/releases/download/v0.24.0/WebTorrent-0.24.0-full.nupkg",
+      "Xtreme Download Manager": "https://github.com/subhra74/xdm/releases/download/v9.0.10/xdm-9.0.10-x64.msi",
+      "1Password": "https://cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_windows_amd64_v2.42.0.zip",
+      "Proton Pass": "https://proton.me/download/pass/windows/ProtonPass_1.44.1.msix",
+      "NordPass": "https://downloads.npass.app/windows/NordPassSetup.exe",
+      "Enpass": "https://dl.enpass.io/stable/windows/setup/6.11.21.2311/Enpass-setup.exe",
+      "Passbolt": "https://github.com/passbolt/go-passbolt-cli/releases/download/v0.5.3/go-passbolt-cli_0.5.3_windows_amd64.zip",
+      "Buttercup": "https://github.com/buttercup/buttercup-desktop/releases/download/v2.28.1/Buttercup-win-x64-2.28.1.7z",
+      "Zoho Vault": "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_windows_amd64.zip",
+      "Password Safe": "https://downloads.sourceforge.net/project/passwordsafe/Windows/3.73.0/pwsafe64-3.73.0-bin.zip",
+      "Sublime Text": "https://download.sublimetext.com/sublime_text_build_4215_x64.zip",
+      "Vim": "https://github.com/vim/vim-win32-installer/releases/download/v9.2.1409/gvim_9.2.1409_x64_signed.zip",
+      "Neovim": "https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-win64.zip",
+      "Zed": "https://github.com/zed-industries/zed/releases/download/v1.30.2/Zed-x86_64.exe",
+      "IntelliJ IDEA": "https://download.jetbrains.com/idea/idea-2026.3.0.1.win.zip",
+      "PyCharm": "https://download.jetbrains.com/python/pycharm-2026.3.0.2.win.zip",
+      "Kate": "https://cdn.kde.org/ci-builds/utilities/kate/release-26.12/windows/kate-release_26.12-13077-windows-cl-msvc2022-x86_64.7z",
+      "Geany": "https://download.geany.org/geany-2.1_setup.exe",
+      "Brackets": "https://github.com/brackets-cont/brackets/releases/download/v2.2.1/Brackets-2.2.1.exe",
+      "Helix": "https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-x86_64-windows.zip",
+      "Cursor": "https://downloads.cursor.com/production/0925c4b8226c56947c43f0b555fb98e187a7e029/win32/x64/user-setup/CursorUserSetup-x64-3.32.4.exe",
+      "Anytype": "https://github.com/anyproto/anytype-ts/releases/download/v0.57.7/Anytype.Setup.0.57.7.exe",
+      "Simplenote": "https://github.com/Automattic/simplenote-electron/releases/download/v2.27.1/Simplenote-win-2.27.1.exe",
+      "Roam Research": "https://roam-electron-deploy.s3.us-east-2.amazonaws.com/Roam+Research+Setup+0.0.43.exe",
+      "SiYuan": "https://github.com/siyuan-note/siyuan/releases/download/v3.8.12/siyuan-3.8.12-win.exe",
+      "RustDesk": "https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.exe",
+      "Parsec": "https://builds.parsec.app/package/parsec-flat-windows.zip",
+      "Splashtop": "https://d17kmd0va0f0mp.cloudfront.net/winclient/STB/Splashtop_Business_Win_PORTABLE_v3.5.2.0.exe",
+      "Moonlight": "https://github.com/moonlight-stream/moonlight-qt/releases/download/v6.2.0/MoonlightPortable-x64-6.2.0.zip",
+      "Chrome Remote Desktop": "https://dl.google.com/release2/chrome/cegotz2vlsfimli3uv34l7ztzm_158.0.8127.89/158.0.8127.89_chrome_installer_uncompressed.exe",
+      "TightVNC": "https://www.tightvnc.com/download/2.8.90/tightvnc-2.8.90-gpl-setup-64bit.msi",
+      "UltraVNC": "https://uvnc.eu/download/1800/UltraVNC_1824.zip",
+      "Rust": "https://static.rust-lang.org/dist/rust-1.100.0-x86_64-pc-windows-msvc.msi",
+      "Android Studio": "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.2.11/android-studio-rabbit2-patch3-windows.zip",
+      "CMake": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-windows-i386.zip",
+      "Flutter": "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.1-stable.zip",
+      "Chocolatey": "https://raw.githubusercontent.com/chocolatey/choco/HEAD/src/chocolatey.resources/redirects/RefreshEnv.cmd",
+      "JetBrains Rider": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.0.2.win.zip",
+      "Swift": "https://download.swift.org/swift-6.4.3-release/windows10/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-windows10.exe",
+      "GitHub Desktop": "https://github.com/eksime/VDesk/releases/download/v1.2.0/VDeskSetup.msi",
+      "GitKraken": "https://api.gitkraken.dev/releases/production/windows/x64/12.7.0/gitkraken-12.7.0-full.nupkg",
+      "Sourcetree": "https://product-downloads.atlassian.com/software/sourcetree/windows/ga/SourceTree-3.4.33-full.nupkg",
+      "Fork": "https://cdn.fork.dev/update/win/Fork-2.24.0-full.nupkg",
+      "Tower": "https://www.git-tower.com/apps/tower3-win/590-9f2e3074/Tower-15.0.590.exe",
+      "Sublime Merge": "https://download.sublimetext.com/sublime_merge_build_2136_x64.zip",
+      "Gitea": "https://dl.gitea.com/gitea/28.4.0/gitea-28.4.0-windows-amd64.exe.xz",
+      "GitLab": "https://gitlab.com/gitlab-org/release-cli/-/releases/v0.24.0/downloads/bin/release-cli-windows-amd64.exe",
+      "Git Extensions": "https://github.com/gitextensions/gitextensions/releases/download/v7.2.1/GitExtensions-Portable-x64-7.2.1.7-0aea2d6df.zip",
+      "SmartGit": "https://download.smartgit.dev/smartgit/smartgit-26_1_059-win-portable.7z",
+      "Mercurial": "https://www.mercurial-scm.org/release/windows/Mercurial-7.1.2-x64.exe",
+      "TortoiseSVN": "https://sourceforge.net/projects/tortoisesvn/files/1.15.0/Application/TortoiseSVN-1.15.0.29830-x64-svn-1.15.0.msi",
+      "Podman Desktop": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0.exe",
+      "Rancher Desktop": "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop.Setup.1.25.0.msi",
+      "Portainer": "https://github.com/portainer/portainer/releases/download/2.45.4/portainer-2.45.4-windows1809-amd64.tar.gz",
+      "Lens": "https://api.k8slens.dev/binaries/Lens%20Setup%202026.11.261430-latest.exe",
+      "Minikube": "https://storage.googleapis.com/minikube/releases/v1.39.0/minikube-windows-amd64.exe",
+      "K9s": "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Windows_amd64.zip",
+      "Helm": "https://get.helm.sh/helm-v4.3.2-windows-amd64.zip",
+      "Podman": "https://github.com/podman-container-tools/podman/releases/download/v6.2.1/podman-installer-windows-amd64.msi",
+      "Rancher": "https://github.com/rancher/rancher-compose/releases/download/v0.12.5/rancher-compose-windows-amd64-v0.12.5.zip",
+      "Kind": "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-windows-amd64",
+      "Argo CD": "https://github.com/argoproj/argo-cd/releases/download/v3.6.3/argocd-windows-amd64.exe",
+      "Lima": "https://github.com/lima-vm/lima/releases/download/v2.3.0/lima-2.3.0-Windows-AMD64.zip",
+      "DataGrip": "https://download.jetbrains.com/datagrip/datagrip-2026.3.0.1.win.zip",
+      "HeidiSQL": "https://github.com/HeidiSQL/HeidiSQL/releases/download/v12.22/HeidiSQL_12.22_64_Portable.zip",
+      "TablePlus": "https://files.tableplus.com/windows/27.4.1/TablePlusSetup.exe",
+      "DB Browser for SQLite": "https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.13.1/DB.Browser.for.SQLite-v3.13.1-win64.zip",
+      "MongoDB Compass": "https://downloads.mongodb.com/compass/mongodb-compass-1.53.3-win32-x64.zip",
+      "Beekeeper Studio": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.3/Beekeeper-Studio-Setup-6.3.3.exe",
+      "SQL Server Management Studio": "https://github.com/microsoft/azuredatastudio/releases/download/final/azuredatastudio-windows-1.52.0.zip",
+      "Redis Insight": "https://github.com/redis-windows/redis-windows/releases/download/8.10.3/Redis-8.10.3-Windows-x64-msys2.zip",
+      "Insomnia": "https://github.com/Kong/insomnia/releases/download/core%4013.5.0/insomnia-13.5.0-full.nupkg",
+      "Bruno": "https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_x64_win.zip",
+      "Hoppscotch": "https://github.com/hoppscotch/releases/releases/download/v26.11.0-0/Hoppscotch_win_x64.msi",
+      "SoapUI": "https://dl.eviware.com/soapuios/5.10.1/SoapUI-5.10.1-windows-bin.zip",
+      "Fiddler": "https://downloads.getfiddler.com/fiddler-classic/FiddlerSetup.6.0.20262.10021-latest.exe",
+      "Stoplight": "https://github.com/stoplightio/prism/releases/download/v5.15.11/prism-cli-win.exe",
+      "Apache JMeter": "https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.zip",
+      "k6": "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-windows-amd64.zip",
+      "Mockoon": "https://github.com/mockoon/mockoon/releases/download/v9.10.0/mockoon.setup.9.10.0.exe",
+      "mitmproxy": "https://snapshots.mitmproxy.org/12.3.1/mitmproxy-12.3.1-windows-x86_64.zip",
+      "Multipass": "https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2%2Bwin-win64.msi",
+      "LDPlayer": "https://static.ldrescdn.com/download/package/LDPlayer_14.0.39.0.exe",
+      "Virt-Manager": "https://gitlab.com/virt-viewer/virt-viewer/-/releases/v11.0/downloads/virt-viewer-x64-11.0-1.0.msi",
+      "GNOME Boxes": "https://github.com/ascii-boxes/boxes/releases/download/v2.3.2/boxes-2.3.2-intel-x64.zip",
+      "Angry IP Scanner": "https://github.com/angryip/ipscan/releases/download/3.12.2/ipscan-3.12.2-setup.exe",
+      "SoftPerfect Network Scanner": "https://download.advanced-ip-scanner.com/download/files/Advanced_IP_Scanner_2.5.4594.1.exe",
+      "CPU-Z": "https://download.cpuid.com/cpu-z/cpu-z_3.02-en.zip",
+      "CrystalDiskMark": "https://sourceforge.net/projects/crystaldiskmark/files/9.0.3/CrystalDiskMark9_0_3.zip",
+      "Geekbench": "https://cdn.geekbench.com/Geekbench-7.1.0-WindowsSetup.exe",
+      "AIDA64": "https://download.aida64.com/aida64business840.zip",
+      "GPU-Z": "http://us2-dl.techpowerup.com/files/GPU-Z.2.72.0.exe",
+      "UserBenchmark": "https://www.userbenchmark.com/resources/download/UserBenchmark.zip",
+      "Speccy": "https://download.ccleaner.com/spsetup134.exe",
+      "AS SSD Benchmark": "https://www.alex-is.de/progs/AS%20SSD%20Benchmark.zip",
+      "ATTO Disk Benchmark": "https://sourceforge.net/projects/crystaldiskmark/files/9.0.3/CrystalDiskMark9_0_3.zip",
+      "WinSCP": "https://downloads.sourceforge.net/project/winscp/WinSCP/6.7.1/WinSCP-6.7.1-Portable.zip",
+      "FileZilla": "https://packages.chocolatey.org/filezilla.3.72.1.nupkg",
+      "Termius": "https://autoupdate.termius.com/windows/Install%20Termius.exe",
+      "Warp": "https://github.com/dgiagio/warp/releases/download/v0.3.0/windows-x64.warp-packer.exe",
+      "Hyper": "https://github.com/vercel/hyper/releases/download/v3.4.1/Hyper-Setup-3.4.1.exe",
+      "kitty": "https://github.com/cyd01/KiTTY/releases/download/v0.76.1.13/kitty-bin-0.76.1.13.zip",
+      "FreeCAD": "https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/FreeCAD_1.1.4-Windows-x86_64-py311.7z",
+      "OpenSCAD": "https://files.openscad.org/OpenSCAD-2021.01-x86-64.zip",
+      "MeshLab": "https://github.com/cnr-isti-vclab/meshlab/releases/download/MeshLab-2025.07/MeshLab2025.07-windows_x86_64.zip",
+      "Godot": "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip",
+      "GDevelop": "https://github.com/4ian/GDevelop/releases/download/v5.6.287/GDevelop-5-Setup-5.6.287.exe",
+      "Ren'Py": "https://www.renpy.org/dl/8.6.2/renpy-8.6.2-sdk.7z.exe",
+      "LÖVE": "https://github.com/love2d/love/releases/download/11.5/love-11.5-win64.zip",
+      "ngspice": "https://downloads.sourceforge.net/project/ngspice/ng-spice-rework/47/ngspice-47_64.7z",
+      "Qucs-S": "https://github.com/ra3xdh/qucs_s/releases/download/26.1.1/Qucs-S-26.1.1-win64.zip",
+      "AnyBurn": "https://www.anyburn.com/anyburn.zip",
+      "Raspberry Pi Imager": "https://github.com/raspberrypi/rpi-imager/releases/download/v2.0.12/imager-v2.0.12.exe",
+      "UNetbootin": "https://github.com/unetbootin/unetbootin/releases/download/702/unetbootin-windows-702.exe",
+      "Win32 Disk Imager": "https://downloads.sourceforge.net/project/win32diskimager/Archive/Win32DiskImager-1.0.0-binary.zip",
+      "Windows Media Creation Tool": "https://go.microsoft.com/fwlink/?LinkId=691209",
+      "UltraISO": "http://www.ezbsystems.com/dl1.php?file=uiso9_pe.exe",
+      "DMDE": "https://dmde.com/download/dmde-4-4-4-842-win64-gui.zip",
+      "CCleaner": "https://download.ccleaner.com/portable/ccsetup639.zip",
+      "TreeSize Free": "https://downloads.jam-software.de/treesize_free/TreeSizeFree-Portable.zip",
+      "SpaceSniffer": "https://www.uderzo.it/main_products/space_sniffer/files/spacesniffer_2_2_0_27_x64.zip",
+      "dupeGuru": "https://github.com/arsenetar/dupeguru/releases/download/4.3.1/dupeGuru_win64_4.3.1.exe",
+      "Glary Utilities": "https://download.glarysoft.com/guportable.zip",
+      "Rainmeter": "https://github.com/rainmeter/rainmeter/releases/download/v4.5.28.3936/Rainmeter-4.5.28.exe",
+      "Winaero Tweaker": "https://winaerotweaker.com/download/winaerotweaker.zip",
+      "Snappy Driver Installer": "https://www.glenn.delahoy.com/downloads/sdio/SDIO_2.0.8.891.zip",
+      "Jira": "https://github.com/go-jira/jira/releases/download/v1.0.27/jira-windows-amd64.exe",
+      "Basecamp": "https://bc3-desktop.s3.amazonaws.com/windows/basecamp3-2.4.3-full.nupkg",
+      "Taiga": "https://github.com/erengy/taiga/releases/download/v1.4.1/TaigaSetup_1.4.1.exe",
+      "Sigil": "https://github.com/Sigil-Ebook/Sigil/releases/download/2.8.6/Sigil-2.8.6-Windows-x64-Setup.exe",
+      "Scribus": "https://sourceforge.net/projects/scribus/files/scribus/1.6.7/scribus-1.6.7-windows-x64.exe",
+      "Thorium Reader": "https://github.com/edrlab/thorium-reader/releases/download/v3.5.1/Thorium-3.5.1-x64.exe",
+      "Koodo Reader": "https://dl.koodoreader.com/v2.4.6/Koodo-Reader-2.4.6-x64.exe",
+      "Double Commander": "https://downloads.sourceforge.net/project/doublecmd/Double%20Commander/v1.2.11/doublecmd-1.2.11.x86_64-win64.zip",
+      "XYplorer": "https://www.xyplorer.com/download/xyplorer_free_noinstall.zip",
+      "Q-Dir": "https://www.softwareok.com/Download/Q-Dir_Portable_x64.zip",
+      "Midnight Commander": "https://github.com/adamyg/mcwin32/releases/download/4.8.33.236/mcwin32-build236-x64-setup.exe",
+      "Figma": "https://desktop.figma.com/win/Figma-126.11.11-full.nupkg",
+      "Lunacy": "https://lun-eu.icons8.com/s/setup/LunacySetup_14.1.exe",
+      "Revo Uninstaller": "https://download.revouninstaller.com/download/RevoUninstaller_Portable.zip",
+      "Wise Program Uninstaller": "https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/releases/download/v6.3/BCUninstaller_6.3.0_portable.7z",
+      "BCUninstaller": "http://bgpkiller.weebly.com/uploads/4/1/2/2/41220059/bgpkiller_setup_v0.9.6.0.exe",
+      "Hibit Uninstaller": "https://www.hibitsoft.ir/HiBitUninstaller/HiBitUninstaller-Portable-4.0.10.zip",
+      "Uninstall Tool": "https://github.com/crystalidea/uninstall-tool/releases/download/v3.8.2/uninstalltool_portable.zip",
+      "RescueTime": "https://www.rescuetime.com/installers/RescueTimeInstaller_3.4.2.5.exe",
+      "MSI Afterburner": "https://ftp.nluug.nl/pub/games/PC/guru3d/afterburner/%5BGuru3D%5D-MSIAfterburnerSetup466Build16757.zip",
+      "Ubisoft Connect": "https://raw.githubusercontent.com/ScoopInstaller/Binary/master/connect/connect-1.100.exe",
+      "Duplicati": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.zip",
+      "Restic": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_windows_386.zip",
+      "Rclone": "https://github.com/rclone/rclone/releases/download/v1.76.0/rclone-v1.76.0-windows-386.zip",
+      "Kopia": "https://github.com/kopia/kopia/releases/download/v0.23.1/kopia-0.23.1-windows-x64.zip",
+      "XAMPP": "https://download.sourceforge.net/project/xampp/XAMPP%20Windows/8.2.12/xampp-windows-x64-8.2.12-0-VS16.7z",
+      "Nginx": "https://nginx.org/download/nginx-1.31.10.zip",
+      "Composer": "https://getcomposer.org/download/2.11.3/composer.phar",
+      "PHP": "https://downloads.php.net/~windows/releases/archives/php-8.6.0-Win32-vs18-x64.zip",
+      "openHAB": "https://openhab.jfrog.io/artifactory/libs-release-local/org/openhab/distro/openhab/5.2.5/openhab-5.2.5.zip",
+      "Mosquitto": "https://mosquitto.org/files/binary/win64/mosquitto-2.1.4-install-windows-x64.exe",
+      "MQTT Explorer": "https://github.com/thomasnordquist/MQTT-Explorer/releases/download/v0.3.5/MQTT-Explorer-Setup-0.3.5.exe",
+      "HxD": "https://mh-nexus.de/downloads/HxDPortableSetup.zip",
+      "ImHex": "https://github.com/WerWolv/ImHex/releases/download/v1.38.1/imhex-1.38.1-Windows-Portable-x86_64.zip",
+      "010 Editor": "https://download.sweetscape.com/010EditorWin64Portable17.0.2.zip",
+      "Ghidra": "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip",
+      "IDA Free": "https://out7.hex-rays.com/files/idafree84_windows.exe",
+      "x64dbg": "https://downloads.sourceforge.net/project/x64dbg/snapshots/snapshot_2026-05-27_12-11.zip",
+      "wxHexEditor": "https://downloads.sourceforge.net/project/wxhexeditor/wxHexEditor/v0.24%20Beta/wxHexEditor-v0.24-Win64.zip",
+      "HexEd.it": "https://github.com/samizzo/hexed/releases/download/v1.1/hexed.exe",
+      "Cutter": "https://github.com/rizinorg/cutter/releases/download/v2.5.0/cutter-v2.5.0-Windows-x86_64.zip",
+      "Radare2": "https://github.com/radareorg/radare2/releases/download/6.2.6/radare2-6.2.6-w64.zip",
+      "Grafana": "https://dl.grafana.com/oss/release/grafana-13.3.2.windows-amd64.zip",
+      "Prometheus": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.windows-386.tar.gz",
+      "Kibana": "https://artifacts.elastic.co/downloads/kibana/kibana-9.5.7-windows-x86_64.zip",
+      "Sentry": "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Windows-x86_64.exe",
+      "Elastic Stack": "https://github.com/commercialhaskell/stack/releases/download/v3.11.1/stack-3.11.1-windows-x86_64.zip",
+      "MATLAB": "https://github.com/matlab/matlab-mcp-server/releases/download/v0.16.2/matlab-mcp-server-windows-x64.exe",
+      "GeoGebra": "https://download.geogebra.org/installers/6.0/GeoGebra-Windows-Portable-6-0-937-0.zip",
+      "GNU Octave": "https://ftpmirror.gnu.org/octave/windows/octave-11.3.0-w64.7z",
+      "Maple": "https://github.com/YtFlow/Maple/releases/download/v0.9.1/Maple.App_0.9.1.0_x64_Test.zip",
+      "RStudio": "https://s3.amazonaws.com/rstudio-desktop/electron/windows/RStudio-2026.11.1-204.exe",
+      "Anaconda": "https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Windows-x86_64.exe",
+      "Julia": "https://julialang-s3.julialang.org/bin/winnt/x64/1.13/julia-1.13.4-win64.zip",
+      "R Project": "https://cloud.r-project.org/bin/windows/base/old/4.6.2/R-4.6.2-win.exe",
+      "Orange Data Mining": "https://download.biolab.si/download/files/Orange3-3.41.0.zip",
+      "Tera Term": "https://github.com/TeraTermProject/teraterm/releases/download/v5.7.1/teraterm-5.7.1-x64.zip",
+      "FontForge": "https://github.com/fontforge/fontforge/releases/download/20251009/FontForge-2025-10-09-Windows-x64.exe",
+      "FontBase": "https://releases.fontba.se/win/FontBase-2026.7.4.exe",
+      "FontCreator": "https://www.high-logic.com/FontCreatorSetup-x64.exe",
+      "Just Color Picker": "https://annystudio.com/jcpicker.exe",
+      "Instant Eyedropper": "http://instant-eyedropper.com/download/instant-eyedropper-2.0.1.zip",
+      "Prime95": "https://download.mersenne.ca/gimps/v30/30.19/p95v3019b20.win64.zip",
+      "FurMark": "https://geeks3d.com/dl/get/830",
+      "y-cruncher": "https://github.com/Mysticial/y-cruncher/releases/download/v0.8.7.9547b/y-cruncher.v0.8.7.9547b.zip",
+      "Blender Benchmark": "https://download.blender.org/release/BlenderBenchmark2.0/launcher/benchmark-launcher-cli-3.3.0-windows.zip",
+      "Typora": "https://download.typora.io/windows/typora-setup-x64-1.14.18.exe",
+      "MarkText": "https://github.com/marktext/marktext/releases/download/v0.23.0/marktext-win-x64-0.23.0.zip",
+      "Zettlr": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.0/Zettlr-4.11.0-x64.exe",
+      "ghostwriter": "https://github.com/KDE/ghostwriter/releases/download/2.1.6/ghostwriter_2.1.6_win64_portable.zip",
+      "draw.io": "https://github.com/jgraph/drawio-desktop/releases/download/v32.7.4/draw.io-32.7.4-windows-installer.exe",
+      "yEd": "http://www.yworks.com/resources/yed/demo/yEd-3.25.1.zip",
+      "PlantUML": "http://beta.plantuml.net/batikAndFop.zip",
+      "Pencil Project": "https://pencil.evolus.vn/dl/V4.0.0.ga/Pencil-4.0.0.ga.exe",
+      "Graphviz": "https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/windows_10_cmake_Release_graphviz-install-16.1.2-win64.exe",
+      "Gephi": "https://github.com/gephi/gephi/releases/download/v0.11.4/gephi-0.11.4-windows-x64.exe",
+      "RTSS RivaTuner": "https://ftp.nluug.nl/pub/games/PC/guru3d/afterburner/%5BGuru3D%5D-RTSSSetup737Build28314.zip",
+      "Open Hardware Monitor": "https://openhardwaremonitor.org/files/openhardwaremonitor-v0.9.6.zip",
+      "HWMonitor": "https://download.cpuid.com/hwmonitor/hwmonitor_1.68.zip",
+      "Core Temp": "https://www.alcpu.com/CoreTemp/CoreTemp64.zip",
+      "Fan Control": "https://github.com/Rem0o/FanControl.Releases/releases/download/V286/FanControl_286_net_10_0.zip",
+      "SpeedFan": "http://www.almico.com/speedfan452.exe",
+      "Process Lasso": "https://dl.bitsum.com/files/processlassosetup64.exe",
+      "Process Explorer": "https://download.sysinternals.com/files/ProcessExplorer.zip",
+      "Sysinternals Suite": "https://download.sysinternals.com/files/SysinternalsSuite.zip",
+      "Autoruns": "https://download.sysinternals.com/files/Autoruns.zip",
+      "Adobe Acrobat Reader": "https://ardownload2.adobe.com/pub/adobe/acrobat/win/AcrobatDC/2600322110/AcroRdrDCx642600322110_en_US.exe"
+      },
+      "mac": {
+      "WhatsApp": "https://web.whatsapp.com/desktop/mac_native/release/?version=2.26.48.12&extension=zip&configuration=Release&branch=master&is_buck=true",
+      "Element": "https://packages.element.io/desktop/update/macos/Element-1.12.36-universal-mac.zip",
+      "Skype": "https://download.skype.com/s4l/download/mac/Skype-8.150.0.125.dmg",
+      "Webex": "https://binaries.webex.com/webex-macos-apple-silicon/Webex.dmg",
+      "Apache OpenOffice": "https://downloads.sourceforge.net/openofficeorg.mirror/Apache_OpenOffice_4.1.16_MacOS_x86-64_install_en-US.dmg",
+      "GIMP": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg",
+      "Krita": "https://download.kde.org/stable/krita/5.3.5/krita-5.3.5-signed.dmg",
+      "XnView MP": "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-1.12.3-mac.dmg",
+      "Avidemux": "https://downloads.sourceforge.net/avidemux/avidemux/2.8.1/Avidemux_2.8.1v2_Monterey_Qt6.dmg",
+      "qBittorrent": "https://downloads.sourceforge.net/qbittorrent/qbittorrent-mac/qbittorrent-5.2.3/qbittorrent-5.2.3.dmg",
+      "Deluge": "https://ftp.osuosl.org/pub/deluge/mac_osx/deluge-1.3.15.1-macosx-x64.dmg",
+      "Free Download Manager": "https://files2.freedownloadmanager.org/6/latest/fdm.dmg",
+      "Folx": "https://cdn.electronic.us/products/folx/mac/download/downloader_mac.dmg",
+      "Evernote": "https://mac.desktop.evernote.com/builds/Evernote-10.105.4-mac-ddl-stage-20240910164757-a2e60a8d876a07eded5d212fa56ba45214114ad0.dmg",
+      "Roam Research": "https://roam-electron-deploy.s3.amazonaws.com/Roam+Research-0.0.43-arm64.dmg",
+      "NoMachine": "https://download.nomachine.com/download/9.8/MacOSX/nomachine_9.8.2_1.dmg",
+      "Homebrew": "https://release-assets.githubusercontent.com/github-production-release-asset/1170538215/8dabe760-e3ef-49a2-98a2-0304d3fac9a4?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-27T20%3A29%3A51Z&rscd=attachment%3B+filename%3DHomebrew-0.6.0.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-27T19%3A29%3A37Z&ske=2026-11-27T20%3A29%3A51Z&sks=b&skv=2018-11-09&sig=%2BlDE8QAzcnl8b%2FvbX7cLRSUQZUl8%2BO8eiKQSdcydX9Y%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTgwODkzNiwibmJmIjoxNzk1ODA4NjM2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.gwIpcCxiuGRNHQ7Z4JxdispWdI4VKiWT0_cWul7-amE&response-content-disposition=attachment%3B%20filename%3DHomebrew-0.6.0.zip&response-content-type=application%2Foctet-stream",
+      "Swift": "https://swift.im/downloads/releases/swift-4.0.2/Swift-4.0.2.dmg",
+      "Redis Insight": "https://s3.amazonaws.com/redisinsight.download/public/releases/3.10.2/Redis-Insight-mac-arm64.dmg",
+      "Fing": "https://get.fing.com/fing-desktop-releases/mac/Fing-4.0.3-mac.zip",
+      "Warp": "https://app.warp.dev/download/brew?version=v0.2026.11.18.08.17.stable_06&package=dmg",
+      "Roblox Studio": "https://setup.rbxcdn.com/mac/arm64/version-c5c97d45b6614310-RobloxStudioApp.zip",
+      "Data Rescue": "https://downloads.prosofteng.com/dr/Data_Rescue_6.0.9.dmg",
+      "GrandPerspective": "https://downloads.sourceforge.net/grandperspectiv/grandperspective/3.8.1/GrandPerspective-3_8_1.dmg",
+      "GanttProject": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-3.3.3323/ganttproject-3.3.3323-silicon.dmg",
+      "Scribus": "https://downloads.sourceforge.net/scribus/scribus/1.6.7/scribus-1.6.7-arm64.dmg",
+      "Double Commander": "https://release-assets.githubusercontent.com/github-production-release-asset/122294881/43c54125-e120-4857-9e1c-7d762f85ed75?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-27T20%3A20%3A50Z&rscd=attachment%3B+filename%3Ddoublecmd-1.2.8.cocoa.aarch64.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-27T19%3A20%3A02Z&ske=2026-11-27T20%3A20%3A50Z&sks=b&skv=2018-11-09&sig=llJP%2FrHecj9o%2F4B13X07WftcJvjqZqA1jOyUNLRCQiY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTgxMDQ0OCwibmJmIjoxNzk1ODA4NjQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.wjl7NDX8AvJ5qAHbH7HGq6pJ_wzdKD3AgtrKY4J_-J0&response-content-disposition=attachment%3B%20filename%3Ddoublecmd-1.2.8.cocoa.aarch64.dmg&response-content-type=application%2Foctet-stream",
+      "CopyClip": "https://fiplab.com/updates/copyclip2/CopyClip-2-3.994.6.zip",
+      "Heroic Games Launcher": "https://release-assets.githubusercontent.com/github-production-release-asset/325550081/a0daeb8b-f0ea-4f14-8b23-62249624d5a4?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-27T20%3A44%3A22Z&rscd=attachment%3B+filename%3DHeroic-2.22.4-macOS-arm64.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-27T19%3A43%3A49Z&ske=2026-11-27T20%3A44%3A22Z&sks=b&skv=2018-11-09&sig=rEAVQrxmsGa6FCXwt5tSu31xm%2B%2BfPmkANlAWM27vqEo%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTgxMjI1MywibmJmIjoxNzk1ODA4NjUzLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.3193pvH_38etepcKO51re22FOqWjuZTkZa-1k8ATOHQ&response-content-disposition=attachment%3B%20filename%3DHeroic-2.22.4-macOS-arm64.dmg&response-content-type=application%2Foctet-stream",
+      "XAMPP": "https://downloads.sourceforge.net/xampp/xampp-osx-8.2.4-0-installer.dmg",
+      "MAMP": "https://downloads.mamp.info/MAMP-PRO/macOS/MAMP-PRO/MAMP-MAMP-PRO-7.6-Apple-chip.pkg",
+      "Binary Ninja": "https://release-assets.githubusercontent.com/github-production-release-asset/45279022/513dde0b-fe62-4868-86b5-eeff03078e88?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-27T20%3A23%3A25Z&rscd=attachment%3B+filename%3Dbinaryninja_free_macosx.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-27T19%3A22%3A47Z&ske=2026-11-27T20%3A23%3A25Z&sks=b&skv=2018-11-09&sig=CVVAjCdiIJ5qLq2R3Dx5bij%2F2%2FKyG24saybdM%2Bwmj18%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTgxMjI1NSwibmJmIjoxNzk1ODA4NjU1LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.9B73aeqkObxNMJIxdk3lBqlG28_Gnjgyzo4xknK6cts&response-content-disposition=attachment%3B%20filename%3Dbinaryninja_free_macosx.dmg&response-content-type=application%2Foctet-stream",
+      "GeoGebra": "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-6-0-929-3.zip",
+      "FontForge": "https://release-assets.githubusercontent.com/github-production-release-asset/5390156/7e74d42d-87d0-42e7-ac30-e10a13061daf?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-27T20%3A38%3A36Z&rscd=attachment%3B+filename%3DFontForge-2025-10-09-MacOS.app.dmg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-27T19%3A38%3A11Z&ske=2026-11-27T20%3A38%3A36Z&sks=b&skv=2018-11-09&sig=vkvag2YuX6yc3Q%2Bw4ztBtZYgylTrciC3JUFRTrMq8Yw%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NTgxMDQ1NiwibmJmIjoxNzk1ODA4NjU2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.cptuHlqE8Skwf6cIvrFd_cBq75qbFtQ9oHyeNMmt6Us&response-content-disposition=attachment%3B%20filename%3DFontForge-2025-10-09-MacOS.app.dmg&response-content-type=application%2Foctet-stream"
+      }
+    };
+    window.__dlKey=function(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');};
+    window.__DL_IDX={win:{},mac:{}};
+    (function(){
+      function fill(target,src){Object.keys(src||{}).forEach(function(k){target[window.__dlKey(k)]=src[k];});}
+      fill(window.__DL_IDX.win,window.DL||{});
+      fill(window.__DL_IDX.win,(window.DL_EXTRA||{}).win||{});
+      fill(window.__DL_IDX.mac,window.DL_MAC||{});
+      fill(window.__DL_IDX.mac,(window.DL_EXTRA||{}).mac||{});
+    })();
     window.__dlUrl=function(it){
-      var nm=(it&&it.name)||'', os=(it&&it.os)||'win';
-      var w=window.DL||{}, m=window.DL_MAC||{};
-      return (os==='mac' ? (m[nm]||null) : (w[nm]||null));
+      var nm=window.__dlKey((it&&it.name)||''), os=(it&&it.os)||'win';
+      return (os==='mac' ? window.__DL_IDX.mac[nm] : window.__DL_IDX.win[nm])||null;
+    };
+    window.__shortcutDownload=function(name,pageUrl){
+      try{
+        var safe=String(name||'program').replace(/[^a-z0-9_-]+/gi,'_').slice(0,60)||'program';
+        var clean=String(pageUrl||'').replace(/[\r\n]/g,'');
+        var body='[InternetShortcut]\r\nURL='+clean+'\r\nIconIndex=0\r\n';
+        var blob=new Blob([body],{type:'application/internet-shortcut'});
+        var obj=URL.createObjectURL(blob);
+        var a=document.createElement('a');
+        a.href=obj; a.download=safe+'.url'; a.style.display='none';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){try{URL.revokeObjectURL(obj);}catch(e){}},30000);
+        return true;
+      }catch(e){return false;}
     };
     window.__affUrl=function(it){return (window.AFFILIATE&&window.AFFILIATE[it.name])||it.url;};
     </script>
@@ -1497,23 +1800,29 @@ const iconHTML=(sw)=>{
 
         function handleSingleClickOpenPage(name, url, tile, isAff) {
             if (window.__bulk) { window.__toggleSel(tile); return; }
-            const sideAll = !!window.__sideAll;
+            /* Lever up: side page for every program. Lever down: download for every program. */
+            const openSide = !!window.__sideAll;
             const osName = (tile && tile.dataset.os === 'mac') ? 'mac' : 'win';
             const dlUrl = window.__dlUrl ? window.__dlUrl({ name: name, os: osName }) : null;
-            /* Lever up: side page for every program. Lever down: direct download for every program. */
-            const openSide = sideAll || !dlUrl;
 
             if (openSide && isAff) {
                 if (window.__speakEn) window.__speakEn('OK, you can purchase ' + name + ' with confidence from the displayed page.');
             } else if (openSide) {
                 if (window.__speakEn) window.__speakEn('OK, opening the official download page for ' + name + '.');
-            } else {
+            } else if (dlUrl) {
                 if (window.__speakEn) window.__speakEn('OK, starting download ' + name + '.');
+            } else {
+                if (window.__speakEn) window.__speakEn('OK, preparing a shortcut for ' + name + '.');
             }
 
             tile.classList.add('downloading-tile');
-            showToast(openSide ? (isAff ? `Opening ${name} (affiliate link)...` : `Opening the official page for ${name} in a new tab...`)
-                : `Starting download for ${name}...`);
+            if (openSide) {
+                showToast(isAff ? `Opening ${name} (affiliate link)...` : `Opening the official page for ${name} in a new tab...`);
+            } else if (dlUrl) {
+                showToast(`Starting download for ${name}...`);
+            } else {
+                showToast(`Preparing ${name} shortcut for download...`);
+            }
 
             /* Act NOW, inside the click gesture, so pop-ups and downloads are not blocked. */
             if (openSide) {
@@ -1521,7 +1830,7 @@ const iconHTML=(sw)=>{
                 try { w = window.open(url, '_blank'); } catch (e) {}
                 if (w) { try { w.opener = null; } catch (e) {} }
                 else { showToast('Please allow pop-ups for this site to open the page.'); }
-            } else {
+            } else if (dlUrl) {
                 /* Hidden iframe: the file downloads while this page never navigates or closes. */
                 try {
                     const ifr = document.createElement('iframe');
@@ -1533,11 +1842,12 @@ const iconHTML=(sw)=>{
                     setTimeout(() => { try { ifr.remove(); } catch (e) {} }, 120000);
                 } catch (e) {
                     try {
-                        const a = document.createElement('a');
-                        a.href = dlUrl; a.target = '_blank'; a.rel = 'noopener';
-                        document.body.appendChild(a); a.click(); a.remove();
+                        window.__shortcutDownload(name, url);
                     } catch (e2) {}
                 }
+            } else {
+                /* No verified direct file: download a .url shortcut instead of leaving the site. */
+                try { window.__shortcutDownload(name, url); } catch (e) {}
             }
             setTimeout(() => { tile.classList.remove('downloading-tile'); }, 1200);
         }

@@ -41,6 +41,18 @@
     window.AFFILIATE={
       /* 'Norton 360':'https://example.com/your-tracking-link', */
     };
+    /* AFFILIATE-ONLY LIST: add the exact program names that are affiliate partners here.
+       The third lever (AFF ONLY) shows only these programs when it is raised.
+       Programs added to window.AFFILIATE above are detected automatically too. */
+    window.AFFILIATE_LIST=[];
+    window.__affOnly=false;
+    window.__affCount=0;
+    /* SUBSCRIPTION / LICENSE TYPE for every program (used by the tile badge and the hover label).
+       COM=Paid  SUB=Subscription  FRE=Free  FRM=Freemium  TRL=Trial
+       DMO=Demo  OSS=Open Source  OTP=One-Time Purchase  ADS=Ad-Supported  PRO=Pro Version */
+window.LICENSE_TYPES={".net":"OSS","010 editor":"TRL","1password":"SUB","3dmark":"FRM","3ds max":"SUB","7-zip":"OSS","ableton live":"TRL","acdsee":"OTP","acronis true image":"SUB","acrylic wi-fi":"FRM","action!":"TRL","active@ file recovery":"TRL","actual budget":"OSS","adminer":"OSS","adobe acrobat pro":"SUB","adobe acrobat reader":"FRE","adobe after effects":"SUB","adobe color":"FRE","adobe digital editions":"FRE","adobe fonts":"SUB","adobe illustrator":"SUB","adobe indesign":"SUB","adobe lightroom":"SUB","adobe photoshop":"SUB","adobe premiere pro":"SUB","advanced ip scanner":"FRE","aegisub":"OSS","affinity designer":"OTP","affinity photo":"OTP","affinity publisher":"OTP","aida64":"TRL","aimp":"FRE","airtable":"FRM","alacritty":"OSS","alfred":"FRM","altium designer":"COM","amara":"FRE","amd software adrenalin":"FRE","anaconda":"FRM","android studio":"FRE","angry ip scanner":"OSS","anki":"OSS","any.do":"FRM","anyburn":"FRE","anydesk":"FRE","anytype":"FRE","aomei backupper":"FRM","apache guacamole":"OSS","apache http server":"OSS","apache jmeter":"OSS","apache openoffice":"OSS","apidog":"FRM","apostrophe":"OSS","appcleaner":"FRE","apple books":"FRE","appzapper":"OTP","archiver":"OTP","ardour":"OSS","argo cd":"OSS","argus monitor":"TRL","aria2":"OSS","arq":"OTP","arsclip":"FRE","as ssd benchmark":"FRE","asana":"FRM","ashampoo uninstaller":"TRL","astro":"OSS","atticus":"OTP","atto disk benchmark":"FRE","audacity":"OSS","autocad":"SUB","autodesk eagle":"SUB","autoruns":"FRE","avidemux":"OSS","axialis iconworkshop":"TRL","b1 free archiver":"FRE","babbel":"SUB","backblaze":"SUB","balenaetcher":"OSS","bandicam":"TRL","bandizip":"FRM","banktivity":"SUB","basecamp":"SUB","basemark gpu":"FRE","battle.net":"FRE","bbedit":"TRL","bcuninstaller":"OSS","bear":"FRM","beekeeper studio":"OSS","betterzip":"TRL","bevy":"OSS","biglybt":"OSS","binary ninja":"TRL","birdfont":"FRE","bitbucket":"FRM","bittorrent":"ADS","bitwarden":"FRM","bitwig studio":"TRL","bleachbit":"OSS","blender":"OSS","blender benchmark":"FRE","bluestacks":"FRM","blynk":"FRM","bootstrap icons":"OSS","borgbackup":"OSS","box":"FRM","boxy svg":"OTP","brackets":"OSS","bruno":"OSS","bun":"OSS","burnaware":"FRM","burp suite":"FRM","buttercup":"OSS","buzz":"OSS","caddy":"OSS","cakewalk by bandlab":"FRE","calibre":"OSS","calligra":"OSS","calligraphr":"FRM","camtasia":"TRL","canva":"FRM","canvas lms":"FRM","capacities":"FRM","capcut":"FRM","capture one":"SUB","carbon copy cloner":"TRL","ccleaner":"FRM","charles proxy":"TRL","chocolatey":"OSS","chrome remote desktop":"FRE","cinebench":"FRE","cinema 4d":"SUB","circuitlab":"SUB","cleanmymac":"SUB","cleanshot x":"OTP","clementine":"OSS","clickup":"FRM","clipboard master":"FRM","clipboardfusion":"FRM","clipclip":"FRE","clipdiary":"FRE","clipy":"OSS","clockify":"FRM","clonezilla":"OSS","cmake":"OSS","cmder":"OSS","cocos creator":"FRE","collabora office":"FRE","color hunt":"FRE","colormind":"FRE","colorpic":"FRE","colorslurp":"OTP","colorzilla":"FRE","commander one":"FRM","composer":"OSS","connectwise screenconnect":"SUB","construct 3":"SUB","contrast":"FRE","coolors":"FRM","coolterm":"FRE","copyclip":"FRE","copyq":"OSS","core temp":"FRE","coreldraw":"SUB","coteditor":"OSS","coursera":"FRM","cpu-z":"FRE","craft":"FRM","creately":"FRM","cron":"SUB","crossover":"TRL","cryptomator":"OSS","crystaldiskmark":"FRE","cubase":"TRL","cursor":"FRM","cutter":"OSS","cyberduck":"FRE","dafont":"FRE","daisydisk":"OTP","darktable":"OSS","dashlane":"FRM","data rescue":"TRL","datadog":"SUB","datagrip":"SUB","davinci resolve":"FRM","db browser for sqlite":"OSS","dbeaver":"OSS","defold":"FRE","deluge":"OSS","deno":"OSS","descript":"FRM","designspark pcb":"FRE","desmos":"FRE","dia":"OSS","digikam":"OSS","dillinger":"OSS","directory opus":"OTP","discord":"FRE","disk drill":"TRL","diskgenius":"FRM","display driver uninstaller":"FRE","ditto":"OSS","dmde":"TRL","docker desktop":"FRM","docklight":"TRL","domoticz":"OSS","double commander":"OSS","draw.io":"OSS","driver booster":"FRM","dropbox":"FRM","duolingo":"FRM","dupeguru":"OSS","duplicate cleaner":"TRL","duplicati":"OSS","ea app":"FRE","easeus data recovery":"TRL","easyeda":"FRM","eclipse":"OSS","edrawmax":"TRL","elastic stack":"FRM","element":"OSS","elmedia player":"FRM","eltima serial port monitor":"TRL","empower":"FRE","enpass":"OTP","epic games launcher":"FRE","erpnext":"OSS","esphome":"OSS","evernote":"FRM","everything":"FRE","excalidraw":"OSS","explorer++":"OSS","extractnow":"FRE","falstad circuit simulator":"FRE","fan control":"FRE","fantastical":"FRM","favicon.io":"FRE","feather":"OSS","fedora media writer":"OSS","fiddler":"FRM","figma":"FRM","filen":"FRM","files":"OSS","filezilla":"OSS","filmora":"TRL","final cut pro":"OTP","fing":"FRM","firefly iii":"OSS","fl studio":"DMO","flashback express":"FRE","flaticon":"FRM","flow":"SUB","flutter":"OSS","folx":"TRL","font awesome":"FRM","font squirrel":"FRE","fontbase":"FRM","fontcreator":"TRL","fontforge":"OSS","fontlab":"OTP","fontographer":"OTP","fontself":"OTP","fontstruct":"FRE","foobar2000":"FRE","forest":"OTP","fork":"OTP","forklift":"OTP","foxit reader":"FRM","free download manager":"FRE","freecad":"OSS","freecommander":"FRE","freefilesync":"FRE","freeoffice":"FRE","freepik":"FRM","freshbooks":"SUB","fritzing":"OSS","furmark":"FRE","fusion 360":"FRM","gamemaker":"FRM","ganttproject":"OSS","garageband":"FRE","gaupol":"OSS","gdevelop":"FRM","geany":"OSS","geek uninstaller":"FRE","geekbench":"FRM","gemini 2":"TRL","genymotion":"FRM","geogebra":"FRE","gephi":"OSS","ghidra":"OSS","ghostty":"OSS","ghostwriter":"OSS","gimp":"OSS","git":"OSS","git extensions":"OSS","gitea":"OSS","github desktop":"OSS","gitkraken":"FRM","gitlab":"FRM","gitup":"OSS","glary utilities":"FRM","gliffy":"FRM","glyphr studio":"OSS","glyphs":"OTP","gnome boxes":"OSS","gnu octave":"OSS","gnucash":"OSS","go":"OSS","godot":"OSS","gog galaxy":"FRE","google analytics":"FRE","google calendar":"FRE","google classroom":"FRE","google docs":"FRE","google drive":"FRM","google fonts":"FRE","google keep":"FRE","gpu-z":"FRE","grafana":"OSS","grandperspective":"OSS","graphviz":"OSS","gravit designer":"FRM","graylog":"OSS","greenshot":"FRE","hackmd":"FRM","hamster zip archiver":"FRE","handbrake":"OSS","happy scribe":"SUB","harbor":"OSS","haroopad":"OSS","harvest":"FRM","heavyload":"FRE","heidisql":"OSS","helix":"OSS","helm":"OSS","heroic games launcher":"OSS","heroicons":"OSS","hex fiend":"OSS","hex workshop":"TRL","hexed.it":"FRE","hhd device monitoring studio":"TRL","hibit uninstaller":"FRM","home assistant":"OSS","homebrew":"OSS","homebridge":"OSS","hopper disassembler":"TRL","hoppscotch":"OSS","houdini":"FRM","httpie":"FRM","hugo":"OSS","hwinfo":"FRE","hwmonitor":"FRE","hxd":"FRE","hyper":"OSS","ia writer":"OTP","ibm spss statistics":"COM","icecream screen recorder":"FRM","icedrive":"FRM","icloud":"FRM","icofx":"TRL","iconfinder":"FRM","iconify":"OSS","iconjar":"OTP","icons8":"FRM","iconscout":"FRM","ida free":"FRE","ifttt":"FRM","iina":"OSS","imgburn":"FRE","imhex":"OSS","imovie":"FRE","infuse":"FRM","inkscape":"OSS","insomnia":"FRM","instant eyedropper":"FRE","intellij idea":"FRM","internet download manager":"TRL","iobit advanced systemcare":"FRM","iobit uninstaller":"FRM","ionicons":"OSS","irfanview":"FRE","istat menus":"OTP","itch.io app":"OSS","iterm2":"OSS","izarc":"FRE","jdownloader":"FRE","jellyfin":"OSS","jetbrains rider":"SUB","jira":"FRM","joplin":"OSS","jubler":"FRE","julia":"OSS","jump desktop":"OTP","jupyter":"OSS","just color picker":"FRE","k6":"OSS","k9s":"OSS","kahoot":"FRM","kanboard":"OSS","kap":"OSS","kapwing":"FRM","kate":"OSS","kdenlive":"OSS","keepassxc":"OSS","keeper":"SUB","keka":"OTP","keynote":"FRE","khan academy":"FRE","khroma":"FRE","kibana":"FRM","kicad":"OSS","kind":"OSS","kitty":"OSS","kmymoney":"OSS","kobo":"FRE","kodi":"OSS","koodo reader":"OSS","koofr":"FRM","kopia":"OSS","krita":"OSS","kubernetes":"OSS","laragon":"FRE","laravel herd":"FRM","ldplayer":"FRE","lens":"FRE","libby":"FRE","libreoffice":"OSS","lightshot":"FRE","lightworks":"FRM","lima":"OSS","line":"FRE","linear":"FRM","linearity curve":"FRM","little snitch":"TRL","lmms":"OSS","local":"FRE","logic pro":"OTP","logitech g hub":"FRE","logseq":"OSS","loom":"FRM","lospec palettes":"FRE","ltspice":"FRE","lucidchart":"FRM","lucide":"OSS","luminar neo":"OTP","lunacy":"FRE","lutris":"OSS","löve":"OSS","maccy":"OSS","macdown":"OSS","macrium reflect":"TRL","macs fan control":"FRE","macwhisper":"FRM","magiciso":"TRL","mamp":"FRM","maple":"SUB","marked 2":"OTP","marktext":"OSS","marta":"OSS","master pdf editor":"TRL","mathcad":"COM","matlab":"SUB","matomo":"OSS","mattermost":"OSS","maya":"SUB","mediamonkey":"FRM","mega":"FRM","memrise":"FRM","memtest86":"FRE","memtest86+":"OSS","mendeley":"FRE","menumeters":"FRE","mercurial":"OSS","mermaid":"OSS","meshlab":"OSS","microsoft 365":"SUB","microsoft pc manager":"FRE","microsoft visio":"SUB","midnight commander":"OSS","minicom":"OSS","minikube":"OSS","minitool power data recovery":"FRM","miro":"FRM","mitmproxy":"OSS","mobaxterm":"FRM","mockoon":"OSS","monday.com":"SUB","money manager ex":"OSS","moneydance":"OTP","mongodb compass":"FRE","moodle":"OSS","moonlight":"OSS","morgen":"FRM","mosquitto":"OSS","motrix":"OSS","mpv":"OSS","mqtt explorer":"FRE","msi afterburner":"FRE","multipass":"FRE","mupdf":"OSS","musicbee":"FRE","n8n":"OSS","nagios":"OSS","navicat":"TRL","neovim":"OSS","netdata":"OSS","netlimiter":"TRL","netspot":"FRM","new relic":"FRM","next.js":"OSS","nextcloud":"OSS","nginx":"OSS","ngspice":"OSS","nitro pdf":"TRL","nmap":"OSS","node.js":"OSS","nomachine":"FRE","nordpass":"FRM","notable":"FRE","notepad++":"OSS","notesnook":"FRM","notion":"FRM","nova":"OTP","novabench":"FRE","numbers":"FRE","nvidia app":"FRE","nzxt cam":"FRE","o3de":"OSS","obs studio":"OSS","obsidian":"FRE","occt":"FRE","ocenaudio":"FRE","okteta":"OSS","okular":"OSS","olive":"OSS","omnidisksweeper":"FRE","omnigraffle":"OTP","one commander":"FRM","onedrive":"FRM","onenote":"FRE","onlyoffice":"FRM","onshape":"FRM","ontrack easyrecovery":"TRL","onyx":"FRE","open hardware monitor":"OSS","openhab":"OSS","openjdk":"OSS","openproject":"OSS","openscad":"OSS","openshot":"OSS","opensubtitles":"FRE","openverse":"FRE","openvpn":"OSS","orange data mining":"OSS","orbstack":"FRM","orcad":"COM","otter":"FRM","outlook":"FRE","pages":"FRE","paint.net":"FRE","paletton":"FRE","paragon hard disk manager":"TRL","parallels desktop":"SUB","parsec":"FRM","passbolt":"OSS","passmark burnintest":"TRL","passmark performancetest":"TRL","password safe":"OSS","paste":"SUB","pastenow":"OTP","path finder":"OTP","pcloud":"FRM","pcmark":"TRL","pdf expert":"SUB","pdf-xchange editor":"PRO","pdf24 creator":"FRE","pdfgear":"FRE","peazip":"OSS","pencil project":"OSS","penpot":"OSS","pexels":"FRE","pgadmin":"OSS","phaser":"OSS","phosphor icons":"OSS","photopea":"FRM","php":"OSS","phpmyadmin":"OSS","pi-hole":"OSS","pinta":"OSS","pixabay":"FRE","pixelmator pro":"PRO","plane":"OSS","plantuml":"OSS","plausible":"FRM","playnite":"OSS","plex":"FRM","podman":"OSS","podman desktop":"OSS","polaris office":"FRM","pomofocus":"FRE","portainer":"FRM","postman":"FRM","potplayer":"FRE","poweriso":"TRL","powertoys":"OSS","pressbooks":"FRM","prime95":"FRE","privazer":"FRE","pro tools":"SUB","process explorer":"FRE","process lasso":"TRL","project gutenberg":"FRE","prometheus":"OSS","proteus":"TRL","proton drive":"FRM","proton pass":"FRM","proton vpn":"FRM","proxmox ve":"OSS","proxyman":"TRL","psono":"OSS","puran file recovery":"FRE","putty":"OSS","pycharm":"FRM","python":"OSS","q-dir":"FRE","qbittorrent":"OSS","qemu":"OSS","qucs-s":"OSS","quickbooks":"SUB","quicken":"SUB","quizlet":"FRM","r project":"OSS","r-studio":"TRL","radare2":"OSS","rainmeter":"OSS","rancher":"OSS","rancher desktop":"OSS","raspberry pi imager":"OSS","raycast":"FRM","razer cortex":"FRE","rclone":"OSS","realfavicongenerator":"FRM","realterm":"FRE","realvnc":"FRM","reaper":"TRL","reason":"TRL","recuva":"FRM","redis insight":"FRE","redmine":"OSS","reedsy studio":"FRE","remix icon":"OSS","remmina":"OSS","remo recover":"TRL","ren'py":"OSS","rescuetime":"FRM","restic":"OSS","rev":"SUB","revo uninstaller":"FRM","rhino":"OTP","roam research":"SUB","roblox studio":"FRE","robofont":"OTP","roboform":"FRM","rocket.chat":"OSS","royal ts":"OTP","rpg maker":"OTP","rstudio":"FRM","rtss rivatuner":"FRE","rufus":"OSS","rust":"OSS","rustdesk":"OSS","sagemath":"OSS","scilab":"OSS","scoop":"OSS","scratch":"FRE","screen studio":"OTP","screenflow":"TRL","screentogif":"OSS","scribus":"OSS","seafile":"OSS","securecrt":"TRL","sejda desktop":"TRL","sentry":"FRM","sequel ace":"OSS","serial studio":"OSS","session":"FRM","sharex":"OSS","shotcut":"OSS","sigil":"OSS","signal":"OSS","simplenote":"FRE","sip":"OTP","siyuan":"OSS","sketch":"SUB","sketchup":"FRM","skype":"FRE","slack":"FRM","smartdraw":"SUB","smartgit":"TRL","smartsheet":"SUB","smartthings":"FRE","smplayer":"OSS","snagit":"TRL","snappy driver installer":"OSS","soapui":"OSS","soft organizer":"TRL","softmaker office":"OTP","softperfect network scanner":"TRL","solidworks":"COM","sourcetree":"FRE","spacesniffer":"FRE","speccy":"FRE","speedfan":"FRE","speedometer":"FRE","splashtop":"SUB","splunk":"TRL","sql server management studio":"FRE","sqlitestudio":"OSS","stacer":"OSS","stackedit":"OSS","standard ebooks":"FRE","standard notes":"FRM","stata":"COM","stats":"OSS","steam":"FRE","stellar data recovery":"TRL","stellarium":"OSS","sticky password":"SUB","stoplight":"FRM","streamline":"SUB","stride":"OSS","strongbox":"OTP","studio 3t":"FRM","studio one":"TRL","subler":"FRE","sublime merge":"TRL","sublime text":"TRL","substance 3d painter":"SUB","subtitle edit":"OSS","subtitle workshop":"FRE","sumatrapdf":"OSS","superduper!":"TRL","svg-edit":"OSS","swagger ui":"OSS","swift":"OSS","sympy":"OSS","syncovery":"TRL","syncthing":"OSS","sysinternals suite":"FRE","tabby":"OSS","tableplus":"TRL","tabler icons":"OSS","taiga":"OSS","tailscale":"FRM","tasmota":"OSS","teamviewer":"FRM","telegram":"FRE","tera term":"OSS","termius":"FRM","testdisk & photorec":"OSS","tg pro":"OTP","the noun project":"FRM","the unarchiver":"FRE","thingsboard":"OSS","thorium reader":"OSS","thunderbird":"OSS","ticktick":"FRM","tightvnc":"OSS","timing":"OTP","tina":"TRL","tinkercad":"FRE","tinkertool":"FRE","tixati":"FRE","todoist":"FRM","toggl track":"FRM","tortoisegit":"OSS","tortoisesvn":"OSS","total commander":"OTP","total uninstall":"TRL","tower":"SUB","tracktion waveform":"TRL","transmission":"OSS","transmit":"OTP","transtype":"OTP","treesize free":"FRE","trello":"FRM","tresorit":"SUB","typeface":"OTP","typora":"OTP","ubisoft connect":"FRE","ufs explorer":"TRL","ultraiso":"TRL","ultravnc":"OSS","ulysses":"SUB","undraw":"FRE","unetbootin":"OSS","unigine heaven":"FRE","unigine superposition":"FRE","unigine valley":"FRE","uninstall tool":"TRL","unity":"FRM","unreal engine":"FRM","unsplash":"FRE","uptime kuma":"OSS","userbenchmark":"FRE","utm":"FRE","utorrent":"ADS","vagrant":"OSS","vectr":"FRE","veeam agent":"FRE","veed":"FRM","vegas pro":"TRL","vellum":"TRL","ventoy":"OSS","viber":"FRE","vim":"OSS","virt-manager":"OSS","virtualbox":"OSS","visual studio":"FRM","visual studio code":"OSS","vite":"OSS","vlc":"OSS","vmware fusion":"FRM","vmware workstation":"FRM","vsdc video editor":"FRM","vuze":"ADS","wallpaper engine":"OTP","wampserver":"FRE","warp":"FRM","wave":"FRE","webaim contrast checker":"FRE","webex":"FRM","webtorrent desktop":"OSS","wechat":"FRE","wezterm":"OSS","whatsapp":"FRE","whimsical":"FRM","wikimedia commons":"FRE","win32 disk imager":"OSS","winaero tweaker":"FRE","winamp":"FRE","windirstat":"OSS","windows media creation tool":"FRE","wine":"OSS","winrar":"TRL","winscp":"OSS","wintousb":"FRM","winzip":"TRL","wireguard":"OSS","wireshark":"OSS","wise care 365":"FRM","wise program uninstaller":"FRE","wiztree":"FRE","wokwi":"FRM","wolfram mathematica":"SUB","wolframalpha":"FRM","wondershare recoverit":"TRL","wps office":"FRM","wrike":"SUB","wxhexeditor":"OSS","x64dbg":"OSS","xampp":"FRE","xara designer pro":"PRO","xcode":"FRE","xero":"SUB","xnview mp":"FRE","xodo":"FRM","xplorer2":"TRL","xshell":"FRM","xtreme download manager":"OSS","xyplorer":"OTP","y-cruncher":"FRE","yed":"FRE","ynab":"SUB","your uninstaller":"TRL","zabbix":"OSS","zapier":"FRM","zathura":"OSS","zbrush":"SUB","zed":"OSS","zerotier":"FRM","zettlr":"OSS","zigbee2mqtt":"OSS","zipgenius":"FRE","zoc terminal":"TRL","zoho books":"FRM","zoho vault":"FRM","zoom":"FRM","zotero":"OSS","zulip":"OSS"};
+window.LICENSE_META={"COM": "Paid", "SUB": "Subscription", "FRE": "Free", "FRM": "Freemium", "TRL": "Trial", "DMO": "Demo", "OSS": "Open Source", "OTP": "One-Time Purchase", "ADS": "Ad-Supported", "PRO": "Pro Version"};
+window.LICENSE_TYPES=Object.assign(window.LICENSE_TYPES,{"google chrome": "FRE", "mozilla firefox": "FRE", "microsoft edge": "FRE", "brave browser": "FRE", "opera fx": "FRE", "vivaldi": "FRE", "tor browser": "OSS", "waterfox": "OSS", "librewolf": "OSS", "thorium": "OSS", "maxthon": "FRE", "ghost browser": "FRE", "epic browser": "FRE", "cent browser": "FRE", "zen browser": "OSS", "arc browser": "FRE", "malwarebytes": "FRM", "bitdefender free": "FRE", "avast security": "FRM", "avg antivirus": "FRM", "avira free": "FRE", "emsisoft kit": "FRE", "spybot search": "FRE", "glasswire": "FRM", "norton power": "FRE", "adwcleaner": "FRE", "sophos home": "FRE", "zonealarm": "FRM", "clamwin": "OSS", "comodo firewall": "FRM", "hitmanpro": "TRL", "trend micro": "TRL", "ollama desktop": "OSS", "lm studio": "FRE", "jan ai": "OSS", "pinokio ai": "OSS", "gpt4all": "OSS", "anythingllm": "OSS", "invokeai": "OSS", "fooocus ai": "OSS", "comfyui": "OSS", "localai studio": "OSS", "openwebui": "OSS", "textgen webui": "OSS", "whisper desktop": "OSS", "koboldcpp": "OSS", "faraday ai": "FRE", "backyard ai": "FRM", "arduino ide": "OSS", "fritzing circuit": "OSS", "platformio": "OSS", "ros noetic": "OSS", "coppeliasim": "FRE", "gazebo sim": "OSS", "webots robot": "FRE", "stm32cubeide": "FRE", "labview studio": "TRL", "proteus pcb": "TRL", "tinkercad circuits": "FRE", "kicad eda": "OSS", "processing ide": "OSS", "node-red iot": "OSS", "espressif idf": "OSS"});
     /* DIRECT DOWNLOAD LINKS (verified 2026-11-27)
        Windows installers -> window.DL, macOS installers -> window.DL_MAC.
        Add or update a line as  "Program name": "https://direct-file-url",  */
@@ -826,6 +838,39 @@
         #ck.on #ckLock{color:#4ade80!important;border-color:rgba(74,222,128,.6)!important;box-shadow:0 0 0 3px rgba(74,222,128,.12)}
         #ck2Lock{color:#fca5a5!important;border-color:rgba(248,113,113,.5)!important}
         #ck2.on #ck2Lock{color:#fecaca!important;border-color:rgba(248,113,113,.8)!important;box-shadow:0 0 0 3px rgba(248,113,113,.14)}
+        /* Third lever: affiliate-only filter */
+        #ck3{display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important}
+        #ck3Slot{width:36px!important;height:64px!important;border-radius:11px!important;position:relative!important;overflow:hidden!important;background:linear-gradient(180deg,#241a05,#3a2a08)!important;box-shadow:inset 0 2px 6px rgba(2,6,23,.8),inset 0 0 0 1px rgba(148,163,184,.22),0 1px 0 rgba(255,255,255,.1)!important;cursor:pointer}
+        #ck3Slot:before{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:3px;transform:translateX(-50%);background:linear-gradient(#020617,#4a3208)!important;border-radius:2px}
+        #ck3Lever{position:absolute;left:3px;bottom:4px;width:30px;height:24px;border-radius:8px;transition:bottom .35s cubic-bezier(.3,1.4,.5,1);background:linear-gradient(180deg,#fde68a,#f59e0b 55%,#b45309);box-shadow:0 3px 6px rgba(2,6,23,.55),inset 0 1px 0 rgba(255,255,255,.55);animation:none!important}
+        #ck3Lever:after{content:"";position:absolute;left:5px;right:5px;top:6px;height:12px;background:repeating-linear-gradient(#0006 0 2px,transparent 2px 4px);border-radius:2px}
+        #ck3.on #ck3Lever{bottom:36px;background:linear-gradient(180deg,#fef3c7,#fbbf24 55%,#d97706);box-shadow:0 3px 9px rgba(245,158,11,.55),inset 0 1px 0 rgba(255,255,255,.6)}
+        #ck3Lock{width:26px!important;height:26px!important;border-radius:9px!important;font-size:11px!important;background:#0f172a!important;border:1px solid rgba(245,158,11,.45)!important;animation:none!important;color:#fbbf24!important;display:flex;align-items:center;justify-content:center}
+        #ck3.on #ck3Lock{color:#fde68a!important;border-color:rgba(251,191,36,.8)!important;box-shadow:0 0 0 3px rgba(251,191,36,.14)}
+        /* License type badge inside every tile */
+        .software-tile .lic-badge{position:absolute;right:7px;bottom:5px;font:800 8.5px/1 ui-monospace,Consolas,monospace;letter-spacing:.05em;padding:2px 5px;border-radius:5px;border:1px solid;pointer-events:none;z-index:2}
+        .software-tile .lic-badge[data-l="OSS"]{color:#047857;background:#d1fae5;border-color:#6ee7b7}
+        .software-tile .lic-badge[data-l="FRE"]{color:#1d4ed8;background:#dbeafe;border-color:#93c5fd}
+        .software-tile .lic-badge[data-l="FRM"]{color:#0369a1;background:#e0f2fe;border-color:#7dd3fc}
+        .software-tile .lic-badge[data-l="TRL"]{color:#b45309;background:#fef3c7;border-color:#fcd34d}
+        .software-tile .lic-badge[data-l="SUB"]{color:#6d28d9;background:#ede9fe;border-color:#c4b5fd}
+        .software-tile .lic-badge[data-l="OTP"]{color:#4338ca;background:#e0e7ff;border-color:#a5b4fc}
+        .software-tile .lic-badge[data-l="COM"]{color:#be123c;background:#ffe4e6;border-color:#fda4af}
+        .software-tile .lic-badge[data-l="PRO"]{color:#a21caf;background:#fae8ff;border-color:#f0abfc}
+        .software-tile .lic-badge[data-l="ADS"]{color:#c2410c;background:#ffedd5;border-color:#fdba74}
+        .software-tile .lic-badge[data-l="DMO"]{color:#3f3f46;background:#f4f4f5;border-color:#d4d4d8}
+        html.dark .software-tile .lic-badge[data-l="OSS"]{color:#6ee7b7;background:rgba(4,120,87,.28);border-color:rgba(110,231,183,.4)}
+        html.dark .software-tile .lic-badge[data-l="FRE"]{color:#93c5fd;background:rgba(29,78,216,.28);border-color:rgba(147,197,253,.4)}
+        html.dark .software-tile .lic-badge[data-l="FRM"]{color:#7dd3fc;background:rgba(3,105,161,.3);border-color:rgba(125,211,252,.4)}
+        html.dark .software-tile .lic-badge[data-l="TRL"]{color:#fcd34d;background:rgba(180,83,9,.3);border-color:rgba(252,211,77,.4)}
+        html.dark .software-tile .lic-badge[data-l="SUB"]{color:#c4b5fd;background:rgba(109,40,217,.3);border-color:rgba(196,181,253,.4)}
+        html.dark .software-tile .lic-badge[data-l="OTP"]{color:#a5b4fc;background:rgba(67,56,202,.3);border-color:rgba(165,180,252,.4)}
+        html.dark .software-tile .lic-badge[data-l="COM"]{color:#fda4af;background:rgba(190,18,60,.3);border-color:rgba(253,164,175,.4)}
+        html.dark .software-tile .lic-badge[data-l="PRO"]{color:#f0abfc;background:rgba(162,28,175,.3);border-color:rgba(240,171,252,.4)}
+        html.dark .software-tile .lic-badge[data-l="ADS"]{color:#fdba74;background:rgba(194,65,12,.3);border-color:rgba(253,186,116,.4)}
+        html.dark .software-tile .lic-badge[data-l="DMO"]{color:#d4d4d8;background:rgba(63,63,70,.45);border-color:rgba(212,212,216,.35)}
+        #affEmpty{margin:0 auto 1rem;max-width:48rem;padding:10px 14px;border-radius:12px;border:1px dashed rgba(245,158,11,.55);background:rgba(245,158,11,.08);color:#92400e;font:600 12.5px/1.5 'Inter',sans-serif;text-align:center}
+        html.dark #affEmpty{color:#fcd34d;background:rgba(245,158,11,.1)}
         #ckOk,#ckInst{font:800 10px/1 ui-monospace,Consolas,monospace!important;letter-spacing:.05em;height:32px;padding:0 10px!important;border-radius:10px!important;border-width:1px!important;box-shadow:none!important}
         #ckOk{background:linear-gradient(180deg,#4ade80,#16a34a)!important;border-color:#15803d!important;color:#052e16!important}
         #ckInst{background:linear-gradient(180deg,#38bdf8,#0284c7)!important;border-color:#0369a1!important;color:#f0f9ff!important}
@@ -895,8 +940,11 @@
             .rh-tools{gap:4px}
             .rh-tools>button,#hisBtn,#sirenBtn,#themeToggle{width:32px!important;height:32px!important;border-radius:10px!important}
             .rh-tab span{display:none}
-            .rh-tab{padding:0 11px}
+            .rh-tab{padding:0 9px}
             .rh-tab i{font-size:16px}
+            .rh-levers{gap:5px}
+            #ckLock,#ck2Lock,#ck3Lock{width:22px!important;height:22px!important;font-size:9px!important;border-radius:7px!important}
+            #ck,#ck2,#ck3{gap:5px!important}
         }
         @media(max-width:380px){
             .rh-shell{padding:0 8px}
@@ -944,7 +992,8 @@
                 <div class="rh-meter" title="Sound meter"><span>AUDIO</span><button id="vuBtn" type="button" title="Sound meter" aria-label="Sound meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button></div>
                 <div class="rh-levers">
                     <div class="rh-lever"><span class="rh-ll">Bulk<b>mode</b></span><div id="ck" title="Bulk install / download lever"><div id="ckSlot" tabindex="0" role="switch" aria-checked="false" aria-label="Bulk mode lever"><div id="ckLever"></div></div><div id="ckLock"><i id="ckLockIc" class="fa-solid fa-lock"></i></div><button id="ckOk" type="button"><i class="fa-solid fa-lock-open"></i> OK <b id="ckCount">0</b></button><button id="ckInst" type="button" title="Direct Install: download one installer file that installs all selected programs"><i class="fa-solid fa-download"></i> DIRECT INSTALL <b id="ckInstN">0</b></button></div></div>
-                    <div class="rh-lever"><div id="ck2" title="Side page mode lever"><div id="ck2Slot" tabindex="0" role="switch" aria-checked="false" aria-label="Side page mode lever"><div id="ck2Lever"></div></div><div id="ck2Lock"><i id="ck2LockIc" class="fa-solid fa-lock"></i></div></div><span class="rh-ll">Side<b>page</b></span></div>
+                    <div class="rh-lever"><span class="rh-ll">Side<b>page</b></span><div id="ck2" title="Side page lever: up opens the side page for every program, down downloads every program directly"><div id="ck2Slot" tabindex="0" role="switch" aria-checked="false" aria-label="Side page mode lever"><div id="ck2Lever"></div></div><div id="ck2Lock"><i id="ck2LockIc" class="fa-solid fa-lock"></i></div></div></div>
+                    <div class="rh-lever"><span class="rh-ll">Aff<b>only</b></span><div id="ck3" title="Affiliate-only filter lever: down shows every program, up shows affiliate programs only"><div id="ck3Slot" tabindex="0" role="switch" aria-checked="false" aria-label="Affiliate-only filter lever"><div id="ck3Lever"></div></div><div id="ck3Lock"><i id="ck3LockIc" class="fa-solid fa-lock"></i></div></div></div>
                 </div>
             </div>
         </div>
@@ -1053,6 +1102,8 @@
             </div>
             <div id="searchCounter" class="text-xs text-gray-500 dark:text-gray-400 h-4"></div>
         </section>
+
+        <div id="affEmpty" class="hidden">The affiliate program list is being prepared. Raise the <b>AFF ONLY</b> lever again once it is published — all programs are shown for now.</div>
 
         <!-- WINDOWS SOFTWARE SECTION -->
         <section id="windowsSection" class="mb-14 space-y-10">
@@ -1404,22 +1455,29 @@ const iconHTML=(sw)=>{
                     tile.className = 'software-tile relative bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-gray-200/80 dark:border-slate-700 shadow-3d-light dark:shadow-3d-dark hover:shadow-3d-hover group cursor-pointer flex flex-col items-center justify-center text-center h-36 space-y-3';
 
                     const affUrl = window.AFFILIATE && window.AFFILIATE[sw.name];
+                    const affListed = (window.AFFILIATE_LIST || []).some(n => String(n).toLowerCase() === sw.name.toLowerCase());
+                    const isAff = !!affUrl || affListed;
+                    const licCode = (window.LICENSE_TYPES && window.LICENSE_TYPES[sw.name.toLowerCase()]) || 'FRE';
+                    const licLabel = (window.LICENSE_META && window.LICENSE_META[licCode]) || 'Free';
+                    tile.dataset.aff = isAff ? '1' : '';
+                    tile.dataset.lic = licCode;
                     if (window.__RECO && window.__RECO.has(sw.name)) tile.classList.add('reco');
                     if (window.__sel && window.__sel.has(tile.dataset.key)) tile.classList.add('bulk-selected');
-                    if (affUrl) tile.classList.add('aff');
+                    if (isAff) tile.classList.add('aff');
 
                     tile.onclick = (e) => {
-                        handleSingleClickOpenPage(sw.name, affUrl || sw.url, tile, !!affUrl);
+                        handleSingleClickOpenPage(sw.name, affUrl || sw.url, tile, isAff);
                     };
 
                     tile.innerHTML = `
                         <div class="tooltip-box opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow-md whitespace-nowrap z-30">
-                            ${affUrl ? 'Affiliate link' : 'Official page'}
+                            ${licLabel}
                         </div>
                         <div class="w-16 h-16 rounded-2xl bg-gray-50 dark:bg-slate-700 flex items-center justify-center text-3xl ${sw.color} transition-transform group-hover:scale-110 shadow-sm">
                             ${iconHTML(sw)}
                         </div>
                         <h4 class="text-sm font-extrabold text-slate-900 dark:text-white truncate w-full px-1">${sw.name}</h4>
+                        <span class="lic-badge" data-l="${licCode}" title="${licLabel}">${licCode}</span>
                     `;
 
                     columnDiv.appendChild(tile);
@@ -1441,21 +1499,21 @@ const iconHTML=(sw)=>{
             if (window.__bulk) { window.__toggleSel(tile); return; }
             const sideAll = !!window.__sideAll;
             const osName = (tile && tile.dataset.os === 'mac') ? 'mac' : 'win';
-            const dlUrl = (!isAff && window.__dlUrl) ? window.__dlUrl({ name: name, os: osName }) : null;
-            const openSide = isAff || sideAll || !dlUrl;
+            const dlUrl = window.__dlUrl ? window.__dlUrl({ name: name, os: osName }) : null;
+            /* Lever up: side page for every program. Lever down: direct download for every program. */
+            const openSide = sideAll || !dlUrl;
 
-            if (isAff) {
+            if (openSide && isAff) {
                 if (window.__speakEn) window.__speakEn('OK, you can purchase ' + name + ' with confidence from the displayed page.');
-            } else if (dlUrl) {
-                if (window.__speakEn) window.__speakEn('OK, starting download ' + name + '.');
-            } else {
+            } else if (openSide) {
                 if (window.__speakEn) window.__speakEn('OK, opening the official download page for ' + name + '.');
+            } else {
+                if (window.__speakEn) window.__speakEn('OK, starting download ' + name + '.');
             }
 
             tile.classList.add('downloading-tile');
-            showToast(isAff ? `Opening ${name} (affiliate link)...`
-                : (dlUrl ? `Starting download for ${name}...`
-                         : `Opening the official page for ${name} in a new tab...`));
+            showToast(openSide ? (isAff ? `Opening ${name} (affiliate link)...` : `Opening the official page for ${name} in a new tab...`)
+                : `Starting download for ${name}...`);
 
             /* Act NOW, inside the click gesture, so pop-ups and downloads are not blocked. */
             if (openSide) {
@@ -1495,11 +1553,13 @@ const iconHTML=(sw)=>{
             renderAllBlocks(selectedCategory);
 
             const tiles = document.querySelectorAll('.software-tile');
+            const affOn = !!window.__affOnly && (window.__affCount || 0) > 0;
             let matchCount = 0;
 
             tiles.forEach(tile => {
                 const matchesName = tile.dataset.name.includes(query);
-                if (matchesName) {
+                const matchesAff = !affOn || tile.dataset.aff === '1';
+                if (matchesName && matchesAff) {
                     tile.style.display = 'flex';
                     matchCount++;
                 } else {
@@ -1507,7 +1567,15 @@ const iconHTML=(sw)=>{
                 }
             });
 
+            document.querySelectorAll('.category-column').forEach(col => {
+                const hasVisible = Array.prototype.some.call(col.querySelectorAll('.software-tile'), t => t.style.display !== 'none');
+                col.style.display = hasVisible ? '' : 'none';
+            });
+
             searchCounter.textContent = (query || selectedCategory !== 'ALL') ? `Found ${matchCount} matching software application(s).` : '';
+
+            const empty = document.getElementById('affEmpty');
+            if (empty) empty.classList.toggle('hidden', !(affOn && matchCount === 0));
         }
 
         searchInput.addEventListener('input', filterSoftware);
@@ -1737,8 +1805,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contai
       speakEn('Enabled opening side page for any program you choose.');
       if (typeof showToast === 'function') showToast('Side page for ALL programs enabled.');
     } else {
-      speakEn('Enabled opening side page only for our paid affiliate programs.');
-      if (typeof showToast === 'function') showToast('Side page for affiliate programs only.');
+      speakEn('Enabled direct download for any program you choose.');
+      if (typeof showToast === 'function') showToast('Direct download for ALL programs enabled.');
     }
   }
   let drag2 = null;
@@ -1752,8 +1820,67 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contai
 </script>
 
 <script>
+/* THIRD LEVER: affiliate-only filter. Down = every program, up = affiliate programs only. */
 (function(){
-const SEG=[['','Thank you for visiting Roujla Soft.'],['h','Your perfect program, in one trusted place'],['','ROUJLA soft is an organized directory of more than 800 programs for Windows and macOS. Every program opens on the vendor’s own website. Some links may be affiliate links, and this is explained in the disclosure.'],['h','How it works'],['','1. Search or browse. Pick Windows or macOS, type a name in the search bar or choose a category.'],['','2. Check the details. Hover over any program to see its name and a short description before you decide.'],['','3. Go to the official site. Click a program to open its official page.'],['','4. Install several at once. Pull the lever at the top, select your programs, then press DIRECT INSTALL to download one installer for the ones it supports.'],['h','Why choose your paid software through us?'],['','• We save you the search. The Recommended section gathers leading security, password and backup tools in one place.'],['','• We point out what you might miss. First-year price and renewal price often differ, and we highlight trial or refund periods when available.'],['','• You buy from the official source. Payment happens on the vendor’s own site at its listed price. You pay nothing extra through us.'],['','• You support a site built for you. If you buy through our links, we may earn a commission from the vendor at no extra cost to you.'],['','Get started: choose your program, or open Recommended and compare the options.'],['','Disclosure: links on this site may be affiliate links, including links to free programs. We may earn a commission if you buy through them, at no extra cost to you.']];
+  window.__affOnly = false;
+  const ck3 = document.getElementById('ck3');
+  const slot3 = document.getElementById('ck3Slot');
+  const lev3 = document.getElementById('ck3Lever');
+  const lock3 = document.getElementById('ck3LockIc');
+  if (!ck3 || !slot3) return;
+  const speakEn = window.__speakEn || function(){};
+  function clunk3(){ try { const c = window.__audioCtx || (window.__audioCtx = new (window.AudioContext||window.webkitAudioContext)()); if(c.state==='suspended') c.resume(); const t=c.currentTime, o=c.createOscillator(), g=c.createGain(); o.type='square'; o.frequency.setValueAtTime(240,t); o.frequency.exponentialRampToValueAtTime(90,t+.12); g.gain.setValueAtTime(.16,t); g.gain.exponentialRampToValueAtTime(.001,t+.16); o.connect(g).connect(c.destination); o.start(t); o.stop(t+.17); } catch(e){} }
+  function affSet(){
+    const s = new Set();
+    (window.AFFILIATE_LIST || []).forEach(n => s.add(String(n).trim().toLowerCase()));
+    if (window.AFFILIATE) Object.keys(window.AFFILIATE).forEach(n => s.add(String(n).trim().toLowerCase()));
+    s.delete('');
+    return s;
+  }
+  function affCount(){
+    const s = affSet();
+    if (!s.size) return 0;
+    let n = 0;
+    document.querySelectorAll('.software-tile').forEach(t => { if (s.has(String(t.dataset.name || '').toLowerCase())) n++; });
+    return n;
+  }
+  window.__affRefresh = function(){ window.__affCount = affCount(); };
+  function setMode3(on){
+    if (on === window.__affOnly) return;
+    window.__affOnly = on;
+    window.__affCount = affCount();
+    ck3.classList.toggle('on', on);
+    slot3.setAttribute('aria-checked', on);
+    if (lock3) lock3.className = 'fa-solid ' + (on ? 'fa-lock-open' : 'fa-lock');
+    clunk3();
+    if (on) {
+      if (!window.__affCount) {
+        speakEn('No affiliate programs are listed yet. Showing all programs.');
+        if (typeof showToast === 'function') showToast('Affiliate list is being prepared - all programs are shown for now.');
+      } else {
+        speakEn('Showing affiliate programs only.');
+        if (typeof showToast === 'function') showToast('Showing affiliate programs only (' + window.__affCount + ').');
+      }
+    } else {
+      speakEn('Showing all programs.');
+      if (typeof showToast === 'function') showToast('Showing all programs.');
+    }
+    if (typeof filterSoftware === 'function') filterSoftware();
+  }
+  let drag3 = null;
+  slot3.addEventListener('pointerdown', e => { drag3 = { y: e.clientY, moved: false, start: window.__affOnly }; slot3.setPointerCapture(e.pointerId); });
+  slot3.addEventListener('pointermove', e => { if(!drag3) return; const dy = e.clientY - drag3.y; if (Math.abs(dy) > 4) drag3.moved = true; if (drag3.moved) { lev3.style.transition = 'none'; lev3.style.bottom = Math.max(4, Math.min(36, (drag3.start ? 36 : 4) - dy)) + 'px'; } });
+  const end3 = e => { if(!drag3) return; const d = drag3; drag3 = null; const b = parseFloat(lev3.style.bottom); lev3.style.transition = ''; lev3.style.bottom = ''; setMode3(d.moved && !isNaN(b) ? b > 20 : !d.start); };
+  slot3.addEventListener('pointerup', end3);
+  slot3.addEventListener('pointercancel', () => { drag3 = null; lev3.style.transition = ''; lev3.style.bottom = ''; });
+  slot3.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMode3(!window.__affOnly); } });
+  window.__affCount = affCount();
+})();
+</script>
+
+<script>
+(function(){
+const SEG=[['','Thank you for visiting Roujla Soft.'],['h','Your perfect program, in one trusted place'],['','ROUJLA soft is an organized directory of more than 800 programs for Windows and macOS. Every program opens on the vendor’s own website. Some links may be affiliate links, and this is explained in the disclosure.'],['h','How it works'],['','1. Search or browse. Pick Windows or macOS, type a name in the search bar or choose a category.'],['','2. Check the details. Hover over any program to see its name and a short description before you decide.'],['','3. Download or open the side page. Click any program to download it directly; raise the SIDE PAGE lever to open the vendor page instead. The AFF ONLY lever shows affiliate programs only.'],['','4. Install several at once. Pull the lever at the top, select your programs, then press DIRECT INSTALL to download one installer for the ones it supports.'],['h','Why choose your paid software through us?'],['','• We save you the search. The Recommended section gathers leading security, password and backup tools in one place.'],['','• We point out what you might miss. First-year price and renewal price often differ, and we highlight trial or refund periods when available.'],['','• You buy from the official source. Payment happens on the vendor’s own site at its listed price. You pay nothing extra through us.'],['','• You support a site built for you. If you buy through our links, we may earn a commission from the vendor at no extra cost to you.'],['','Get started: choose your program, or open Recommended and compare the options.'],['','Disclosure: links on this site may be affiliate links, including links to free programs. We may earn a commission if you buy through them, at no extra cost to you.']];
 const spk=t=>t.replace(/^\d\. /,m=>['','One. ','Two. ','Three. ','Four. '][+m[0]]).replace(/^• /,'').replace('DIRECT INSTALL','Direct Install');
 const win=document.createElement('div');win.id='hlpWin';
 win.innerHTML='<div class="hw-in"><svg id="hwAv" viewBox="0 0 120 120"><defs><clipPath id="hwC"><circle cx="60" cy="60" r="58"/></clipPath></defs><g clip-path="url(#hwC)"><rect width="120" height="120" fill="#0b2236"/><path d="M14 130C14 98 106 98 106 130Z" fill="#facc15"/><rect x="50" y="86" width="20" height="16" fill="#e8b996"/><path d="M32 62C26 94 32 108 40 112L40 64Z" fill="#3b2314"/><path d="M88 62C94 94 88 108 80 112L80 64Z" fill="#3b2314"/><ellipse cx="60" cy="62" rx="26" ry="30" fill="#f1c9a5"/><path d="M33 60C28 18 92 18 87 60C82 40 38 40 33 60Z" fill="#3b2314"/><ellipse class="hwEye" cx="50" cy="63" rx="3" ry="4" fill="#1f2937"/><ellipse class="hwEye" cx="70" cy="63" rx="3" ry="4" fill="#1f2937"/><path d="M45 55Q50 52 55 55M65 55Q70 52 75 55" stroke="#3b2314" stroke-width="1.6" fill="none"/><ellipse id="hwMouth" cx="60" cy="80" rx="7" ry="2" fill="#9f1239"/><path d="M29 62C28 22 92 22 91 62" stroke="#38bdf8" stroke-width="3" fill="none"/><rect x="24" y="56" width="8" height="14" rx="3" fill="#38bdf8"/><rect x="88" y="56" width="8" height="14" rx="3" fill="#38bdf8"/><path d="M28 68Q30 84 52 86" stroke="#38bdf8" stroke-width="2" fill="none"/></g></svg><div class="hw-t" id="hwT"></div><div class="hw-h">CLICK ANYWHERE TO CLOSE</div></div>';

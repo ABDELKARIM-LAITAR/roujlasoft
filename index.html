@@ -1310,7 +1310,7 @@ window.LICENSE_TYPES=Object.assign(window.LICENSE_TYPES,{"google chrome": "FRE",
                 <span class="rh-spacer"></span>
                 <div class="rh-meter" title="Sound meter"><span>AUDIO</span><button id="vuBtn" type="button" title="Sound meter" aria-label="Sound meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button></div>
                 <div class="rh-levers">
-                    <div class="rh-lever"><span class="rh-ll">Bulk<b>mode</b></span><div id="ck" title="Bulk install / download lever"><div id="ckSlot" tabindex="0" role="switch" aria-checked="false" aria-label="Bulk mode lever"><div id="ckLever"></div></div><div id="ckLock"><i id="ckLockIc" class="fa-solid fa-lock"></i></div><button id="ckOk" type="button"><i class="fa-solid fa-lock-open"></i> OK <b id="ckCount">0</b></button><button id="ckInst" type="button" title="Direct Install: download one installer file that installs all selected programs"><i class="fa-solid fa-download"></i> DIRECT INSTALL <b id="ckInstN">0</b></button></div></div>
+                    <div class="rh-lever"><span class="rh-ll">Bulk<b>mode</b></span><div id="ck" title="Bulk install / download lever"><div id="ckSlot" tabindex="0" role="switch" aria-checked="false" aria-label="Bulk mode lever"><div id="ckLever"></div></div><div id="ckLock"><i id="ckLockIc" class="fa-solid fa-lock"></i></div><button id="ckOk" type="button" title="Bulk download: download a direct file for every selected program"><i class="fa-solid fa-lock-open"></i> OK <b id="ckCount">0</b></button><button id="ckInst" type="button" title="Direct Install: download one installer file that covers every selected program"><i class="fa-solid fa-download"></i> DIRECT INSTALL <b id="ckInstN">0</b></button></div></div>
                     <div class="rh-lever"><span class="rh-ll">Side<b>page</b></span><div id="ck2" title="Side page lever: up opens the side page for every program, down downloads every program directly"><div id="ck2Slot" tabindex="0" role="switch" aria-checked="false" aria-label="Side page mode lever"><div id="ck2Lever"></div></div><div id="ck2Lock"><i id="ck2LockIc" class="fa-solid fa-lock"></i></div></div></div>
                     <div class="rh-lever"><span class="rh-ll">Aff<b>only</b></span><div id="ck3" title="Affiliate-only filter lever: down shows every program, up shows affiliate programs only"><div id="ck3Slot" tabindex="0" role="switch" aria-checked="false" aria-label="Affiliate-only filter lever"><div id="ck3Lever"></div></div><div id="ck3Lock"><i id="ck3LockIc" class="fa-solid fa-lock"></i></div></div></div>
                 </div>
@@ -1987,8 +1987,10 @@ let A=null;const au=()=>{try{A=A||new (window.AudioContext||window.webkitAudioCo
 function clunk(){const c=au();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(55,t+.12);g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.17);}
 const say=t=>{try{speakAppName(t);}catch(e){}};
 const WG={"VLC": "VideoLAN.VLC", "7-Zip": "7zip.7zip", "Discord": "Discord.Discord", "Telegram": "Telegram.TelegramDesktop", "Signal": "OpenWhisperSystems.Signal", "Slack": "SlackTechnologies.Slack", "Zoom": "Zoom.Zoom", "Notepad++": "Notepad++.Notepad++", "Visual Studio Code": "Microsoft.VisualStudioCode", "qBittorrent": "qBittorrent.qBittorrent", "Audacity": "Audacity.Audacity", "GIMP": "GIMP.GIMP", "Krita": "KDE.Krita", "Inkscape": "Inkscape.Inkscape", "Blender": "BlenderFoundation.Blender", "LibreOffice": "TheDocumentFoundation.LibreOffice", "SumatraPDF": "SumatraPDF.SumatraPDF", "WinRAR": "RARLab.WinRAR", "TeamViewer": "TeamViewer.TeamViewer", "AnyDesk": "AnyDeskSoftwareGmbH.AnyDesk", "FileZilla": "TimKosse.FileZilla.Client", "WinSCP": "WinSCP.WinSCP", "PuTTY": "PuTTY.PuTTY", "Git": "Git.Git", "Dropbox": "Dropbox.Dropbox", "Steam": "Valve.Steam", "VirtualBox": "Oracle.VirtualBox", "Everything": "voidtools.Everything", "WinDirStat": "WinDirStat.WinDirStat", "HandBrake": "HandBrake.HandBrake", "Kodi": "XBMCFoundation.Kodi", "OBS Studio": "OBSProject.OBSStudio", "Bitwarden": "Bitwarden.Bitwarden", "KeePassXC": "KeePassXCTeam.KeePassXC", "Thunderbird": "Mozilla.Thunderbird", "ShareX": "ShareX.ShareX", "IrfanView": "IrfanSkiljan.IrfanView", "Greenshot": "Greenshot.Greenshot", "Tailscale": "Tailscale.Tailscale", "WireGuard": "WireGuard.WireGuard", "RustDesk": "RustDesk.RustDesk", "Docker Desktop": "Docker.DockerDesktop", "GitHub Desktop": "GitHub.GitHubDesktop", "Postman": "Postman.Postman", "Obsidian": "Obsidian.Obsidian", "Notion": "Notion.Notion", "Figma": "Figma.Figma", "Wireshark": "WiresharkFoundation.Wireshark", "Nmap": "Insecure.Nmap", "Rufus": "Rufus.Rufus", "CCleaner": "Piriform.CCleaner", "Malwarebytes": "Malwarebytes.Malwarebytes", "Google Chrome": "Google.Chrome", "Mozilla Firefox": "Mozilla.Firefox", "Brave Browser": "Brave.Brave", "Microsoft Edge": "Microsoft.Edge", "Opera": "Opera.Opera", "Vivaldi": "Vivaldi.Vivaldi", "PowerToys": "Microsoft.PowerToys", "Plex": "Plex.Plex", "PeaZip": "Giorgiotani.Peazip", "Bandizip": "Bandisoft.Bandizip", "Foxit Reader": "Foxit.FoxitReader", "ONLYOFFICE": "ONLYOFFICE.DesktopEditors", "WPS Office": "Kingsoft.WPSOffice", "MEGA": "Mega.MEGASync", "Joplin": "Joplin.Joplin", "Logseq": "Logseq.Logseq", "Anki": "Anki.Anki", "Zotero": "DigitalScholar.Zotero", "Python": "Python.Python.3.12", "Node.js": "OpenJS.NodeJS", "Go": "GoLang.Go", "DBeaver": "dbeaver.dbeaver", "HeidiSQL": "HeidiSQL.HeidiSQL", "Insomnia": "Insomnia.Insomnia", "Proton VPN": "Proton.ProtonVPN", "NordPass": "NordSecurity.NordPass", "1Password": "AgileBits.1Password", "Epic Games Launcher": "EpicGames.EpicGamesLauncher", "GOG Galaxy": "GOG.Galaxy", "Battle.net": "Blizzard.BattleNet", "Playnite": "Playnite.Playnite", "Godot": "GodotEngine.GodotEngine", "Paint.NET": "dotPDN.PaintDotNet", "XnView MP": "XnSoft.XnViewMP", "Darktable": "darktable.darktable", "MusicBee": "MusicBee.MusicBee", "foobar2000": "PeterPawlowski.foobar2000", "AIMP": "AIMP.AIMP", "Winamp": "Winamp.Winamp", "Spotify": "Spotify.Spotify", "Revo Uninstaller": "RevoUninstaller.RevoUninstaller", "Glary Utilities": "Glarysoft.GlaryUtilities", "WizTree": "AntibodySoftware.WizTree", "Advanced IP Scanner": "Famatech.AdvancedIPScanner", "HWiNFO": "REALiX.HWiNFO", "CPU-Z": "CPUID.CPU-Z", "CrystalDiskMark": "CrystalDewWorld.CrystalDiskMark", "Sysinternals Suite": "Microsoft.Sysinternals.Suite", "Cyberduck": "Iterate.Cyberduck", "Termius": "Termius.Termius", "MobaXterm": "Mobatek.MobaXterm", "Warp": "Warp.Warp", "Windows Terminal": "Microsoft.WindowsTerminal", "Android Studio": "Google.AndroidStudio", "Fork": "Fork.Fork", "GitKraken": "Axosoft.GitKraken", "Sourcetree": "Atlassian.Sourcetree", "TortoiseGit": "TortoiseGit.TortoiseGit", "Lens": "Mirantis.Lens"},BR={"VLC": "vlc", "IINA": "iina", "Discord": "discord", "Telegram": "telegram", "Signal": "signal", "Slack": "slack", "Zoom": "zoom", "Visual Studio Code": "visual-studio-code", "qBittorrent": "qbittorrent", "Audacity": "audacity", "GIMP": "gimp", "Krita": "krita", "Inkscape": "inkscape", "Blender": "blender", "LibreOffice": "libreoffice", "OBS Studio": "obs", "Bitwarden": "bitwarden", "KeePassXC": "keepassxc", "1Password": "1password", "Dropbox": "dropbox", "Steam": "steam", "HandBrake": "handbrake", "Obsidian": "obsidian", "Notion": "notion", "Docker Desktop": "docker", "Postman": "postman", "Warp": "warp", "iTerm2": "iterm2", "Raycast": "raycast", "Alfred": "alfred", "Cyberduck": "cyberduck", "FileZilla": "filezilla", "VirtualBox": "virtualbox", "AnyDesk": "anydesk", "TeamViewer": "teamviewer", "Keka": "keka", "The Unarchiver": "the-unarchiver", "Google Chrome": "google-chrome", "Mozilla Firefox": "firefox", "Brave Browser": "brave-browser", "Microsoft Edge": "microsoft-edge", "Opera": "opera", "Vivaldi": "vivaldi", "Spotify": "spotify", "Thunderbird": "thunderbird", "Figma": "figma", "Kodi": "kodi", "Plex": "plex", "Jellyfin": "jellyfin", "Joplin": "joplin", "Logseq": "logseq", "Anki": "anki", "Zotero": "zotero", "DBeaver": "dbeaver-community", "Insomnia": "insomnia", "Wireshark": "wireshark", "Tailscale": "tailscale", "RustDesk": "rustdesk", "MEGA": "megasync", "Proton VPN": "protonvpn", "Godot": "godot", "UTM": "utm", "Rectangle": "rectangle", "CleanMyMac": "cleanmymac", "AppCleaner": "appcleaner", "Maccy": "maccy", "Stats": "stats", "Syncthing": "syncthing", "Nextcloud": "nextcloud", "Transmission": "transmission", "Motrix": "motrix"};
-const supp=i=>i.os==='mac'?BR[i.name]:WG[i.name];
-function upd(){const n=sel.size,m=[...sel.values()].filter(supp).length;$('ckCount').textContent=n;$('ckInstN').textContent=m;ok.classList.toggle('show',window.__bulk&&n>0);$('ckInst').classList.toggle('show',window.__bulk&&n>0);$('ckInst').style.opacity=m?'1':'.55';}
+const dlFor=i=>window.__dlUrl?window.__dlUrl({name:i.name,os:i.os}):null;
+const plan=i=>({name:i.name,os:i.os,page:i.url||'',id:(i.os==='mac'?BR[i.name]:WG[i.name])||'',url:dlFor(i)||''});
+const supp=i=>!!(plan(i).id||plan(i).url||plan(i).page);
+function upd(){const n=sel.size;$('ckCount').textContent=n;$('ckInstN').textContent=n;ok.classList.toggle('show',window.__bulk&&n>0);$('ckInst').classList.toggle('show',window.__bulk&&n>0);$('ckInst').style.opacity='1';}
 function clearSel(){sel.clear();document.querySelectorAll('.bulk-selected').forEach(t=>t.classList.remove('bulk-selected'));upd();}
 function setMode(on){if(on===window.__bulk)return;window.__bulk=on;ck.classList.toggle('on',on);slot.setAttribute('aria-checked',on);$('ckLockIc').className='fa-solid '+(on?'fa-lock-open':'fa-lock');clunk();
  if(on){(window.__sayLever?window.__sayLever('on'):say('Bulk installation and download mode is now activated. Select the desired programs, then press OK.'));if(typeof showToast==='function')showToast('Bulk mode ON - click programs to select them, then press OK');}
@@ -2017,17 +2019,123 @@ function runQueue(items){gpClose();
  const rest=items.slice(1);say('Opening '+items.length+' official pages.');
  const step=()=>{if(!rest.length)return;var _wo=window.open(__affUrl(rest[0]),'_blank'); if(_wo)_wo.opener=null; if(!_wo){queue=rest.slice();gpShow();say('Your browser blocked the next tab. Press Next to continue.');return;}rest.shift();timers.push(setTimeout(step,500));};
  timers.push(setTimeout(step,500));}
+const safe=t=>String(t||'program').replace(/[^a-z0-9._-]+/gi,'_').slice(0,70)||'program';
+const psq=s=>"'" + String(s==null?'':s).replace(/'/g,"''") + "'";
+const shq=s=>"'" + String(s==null?'':s).replace(/'/g,"'\\''") + "'";
+const psItems=list=>list.map(i=>'@{ n='+psq(i.name)+'; u='+psq(i.url)+'; id='+psq(i.id)+'; page='+psq(i.page)+' }').join(',\n');
+const utf16b64=s=>{let o='';for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);o+=String.fromCharCode(c&255,c>>8);}return btoa(o);};
+const psScript=list=>`$ErrorActionPreference='Continue'
+$root=Join-Path $env:USERPROFILE 'Downloads\\ROUJLA soft Installers'
+New-Item -ItemType Directory -Force -Path $root | Out-Null
+$hasWinget=[bool](Get-Command winget -ErrorAction SilentlyContinue)
+$items=@(
+${psItems(list)}
+)
+$i=0
+foreach($it in $items){
+  $i++
+  Write-Host "[$i/$($items.Count)] $($it.n)"
+  if($it.id -and $hasWinget){
+    & winget install --id $it.id -e --silent --accept-package-agreements --accept-source-agreements
+    continue
+  }
+  if(-not $it.u){ if($it.page){ Start-Process $it.page }; continue }
+  $nm=$it.n -replace '[^\\w\\.\\-]','_'
+  $u=$it.u -split '\\?',2
+  $ext=[IO.Path]::GetExtension($u[0]).ToLowerInvariant()
+  if(-not $ext){$ext='.exe'}
+  $file=Join-Path $root ($nm+$ext)
+  try{ & curl.exe -L --fail --retry 2 --silent --show-error --output $file $it.u }catch{}
+  if(-not (Test-Path $file)){ if($it.page){ Start-Process $it.page }; continue }
+  if((Get-Item $file).Length -lt 1024){ if($it.page){ Start-Process $it.page }; continue }
+  switch($ext){
+    '.msi'{ Start-Process msiexec -ArgumentList @('/i',('"'+$file+'"'),'/qn','/norestart') -Wait }
+    '.exe'{
+      foreach($sw in @('/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-','/S','/silent','/qn')){
+        $p=Start-Process -FilePath $file -ArgumentList $sw -Wait -PassThru
+        if($p.ExitCode -eq 0){break}
+      }
+    }
+    '.zip'{
+      $dest=Join-Path $root ($nm+'_files')
+      Expand-Archive -Path $file -DestinationPath $dest -Force
+      $setup=Get-ChildItem -Path $dest -Recurse -Filter *.exe -ErrorAction SilentlyContinue | Where-Object {$_.Name -match 'install|setup'} | Select-Object -First 1
+      if($setup){ Start-Process -FilePath $setup.FullName -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-' -Wait }
+      else{ Write-Host "Extracted portable app: $dest" }
+    }
+    '.7z'{
+      $dest=Join-Path $root ($nm+'_files')
+      New-Item -ItemType Directory -Force -Path $dest | Out-Null
+      if(Get-Command 7z -ErrorAction SilentlyContinue){ & 7z x -y ("-o"+$dest) $file | Out-Null }
+      elseif(Get-Command tar -ErrorAction SilentlyContinue){ & tar -xf $file -C $dest }
+      else{ Write-Host "Please extract manually: $file" }
+    }
+    default{ Start-Process $file }
+  }
+}
+Write-Host 'Finished. Some programs may need manual attention.'
+`;
+const batScript=(list,ps)=>{
+  const b=utf16b64(ps),lines=[];
+  for(let i=0;i<b.length;i+=500)lines.push(b.slice(i,i+500));
+  return ['@echo off','title ROUJLA soft - Bulk installer','echo ROUJLA soft: preparing installer for '+list.length+' programs...','set "B64=%TEMP%\roujla_bulk.b64"'].concat(lines.map((l,k)=>(k?'>>':'>')+' "%B64%" echo '+l)).concat(['powershell -NoProfile -ExecutionPolicy Bypass -Command "$p=Join-Path $env:TEMP \'roujla_bulk_install.ps1\'; [IO.File]::WriteAllText($p,[Text.Encoding]::Unicode.GetString([Convert]::FromBase64String((Get-Content -LiteralPath \'%B64%\' -Raw)))); & $p"','del "%B64%" >nul 2>&1','echo.','echo Finished. Press any key to close.','pause','']).join('\r\n');
+};
+const macScript=list=>{
+  const L=['#!/bin/bash','echo "ROUJLA soft bulk installer - '+list.length+' program(s)"','ROOT="$HOME/Downloads/ROUJLA soft Installers"','mkdir -p "$ROOT"'];
+  list.forEach((i,k)=>{
+    const nm=safe(i.name),u=shq(i.url),id=shq(i.id),page=shq(i.page);
+    L.push(
+      'echo "['+(k+1)+'/'+list.length+'] '+String(i.name).replace(/"/g,'')+'"',
+      'if command -v brew >/dev/null 2>&1 && [ -n '+id+' ]; then',
+      '  brew install --cask '+id+' || true',
+      'elif [ -n '+u+' ]; then',
+      '  U='+u,
+      '  BASE="${U%%\\?*}"; EXT="${BASE##*.}"; EXT=$(echo "$EXT" | tr \'[:upper:]\' \'[:lower:]\')',
+      '  F="$ROOT/'+nm+'.$EXT"',
+      '  if curl -fL --retry 2 -o "$F" "$U"; then',
+      '    case "$EXT" in',
+      '      dmg) VOL=$(hdiutil attach -nobrowse -quiet "$F" | awk \'{print $3}\' | tail -1); find "$VOL" -maxdepth 2 -name "*.app" -exec cp -R {} /Applications/ \\; 2>/dev/null; hdiutil detach -quiet "$VOL" 2>/dev/null || true ;;',
+      '      pkg) sudo installer -pkg "$F" -target / ;;',
+      '      zip) D="$ROOT/'+nm+'_files"; mkdir -p "$D"; unzip -q "$F" -d "$D"; find "$D" -maxdepth 3 -name "*.app" -exec cp -R {} /Applications/ \\; 2>/dev/null ;;',
+      '      *) open "$F" ;;',
+      '    esac',
+      '  else',
+      '    open '+page,
+      '  fi',
+      'else',
+      '  open '+page,
+      'fi'
+    );
+  });
+  L.push('echo "Finished. Some programs may need manual attention."','');
+  return L.join('\n');
+};
 const clean=t=>t.replace(/[^\w .+\-]/g,' ');
 function save(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
-$('ckInst').addEventListener('click',()=>{const all=[...sel.values()],w=all.filter(i=>i.os==='win'&&WG[i.name]),m=all.filter(i=>i.os==='mac'&&BR[i.name]),skip=all.filter(i=>!supp(i));if(!w.length&&!m.length){if(typeof showToast==='function')showToast('None of the selected programs support Direct Install yet - press OK to open their official pages.');return;}
- if(w.length){const L=['@echo off','title ROUJLA soft - Bulk installer','echo Installing '+w.length+' programs with Windows Package Manager (winget)...','winget --version >nul 2>&1 || (echo winget was not found. Install "App Installer" from the Microsoft Store, then run this file again. & pause & exit /b 1)'];
-  w.forEach((i,k)=>{L.push('echo.','echo ['+(k+1)+'/'+w.length+'] '+clean(i.name),'winget install --id '+WG[i.name]+' -e --silent --accept-package-agreements --accept-source-agreements');});L.push('echo.','echo Finished. Some programs may ask for administrator permission.','pause');save('ROUJLA-soft-Install-Windows.bat',L.join('\r\n')+'\r\n');}
- if(m.length){const L=['#!/bin/bash','echo "ROUJLA soft bulk installer"','if ! command -v brew >/dev/null 2>&1; then echo "Homebrew was not found. Install it from https://brew.sh then run this file again."; exit 1; fi'];
-  m.forEach((i,k)=>{L.push("echo '["+(k+1)+'/'+m.length+'] '+clean(i.name)+"'",'brew install --cask '+BR[i.name]+' || true');});L.push('echo "Finished."');save('ROUJLA-soft-Install-Mac.command',L.join('\n')+'\n');}
- say('Installer ready for '+(w.length+m.length)+' programs. Run the downloaded file to install them all.');
- if(typeof showToast==='function')showToast('Installer downloaded ('+(w.length+m.length)+' programs).'+(m.length?' On Mac run: bash ~/Downloads/ROUJLA-soft-Install-Mac.command. ':' ')+(skip.length?skip.length+' selected program(s) are not supported by the installer - use OK to open their pages.':''));
- clearSel();});
-ok.addEventListener('click',()=>{const items=[...sel.values()];if(!items.length)return;clearSel();runQueue(items);});
+$('ckInst').addEventListener('click',()=>{
+  const all=[...sel.values()].map(plan);if(!all.length)return;clearSel();
+  const w=all.filter(i=>i.os==='win'),m=all.filter(i=>i.os==='mac');
+  if(w.length)save('ROUJLA-soft-Install-Windows.bat',batScript(w,psScript(w)));
+  if(m.length)save('ROUJLA-soft-Install-Mac.command',macScript(m));
+  say('Installer ready for '+all.length+' programs. Run the downloaded file to install them all.');
+  if(typeof showToast==='function')showToast('Installer downloaded ('+all.length+' programs).'+(w.length?' Windows: run ROUJLA-soft-Install-Windows.bat. ':'')+(m.length?' Mac: run bash ~/Downloads/ROUJLA-soft-Install-Mac.command.':''));
+});
+ok.addEventListener('click',()=>{
+  const items=[...sel.values()];if(!items.length)return;clearSel();
+  const direct=items.filter(i=>!!dlFor(i)),pages=items.filter(i=>!dlFor(i));
+  let k=0;
+  const step=()=>{
+    if(k>=direct.length){if(pages.length)runQueue(pages);return;}
+    const src=dlFor(direct[k++]),f=document.createElement('iframe');
+    f.style.display='none';f.referrerPolicy='no-referrer';f.src=src;
+    document.body.appendChild(f);
+    setTimeout(()=>{try{f.remove();}catch(e){}},30000);
+    setTimeout(step,120);
+  };
+  step();
+  if(typeof showToast==='function')showToast('Bulk download started: '+direct.length+' direct file(s).'+(pages.length?' '+pages.length+' program(s) without a direct file will open their official pages.':''));
+  say('Downloading '+items.length+' selected programs.');
+});
 })();
 </script>
 
@@ -2206,7 +2314,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contai
 
 <script>
 (function(){
-const SEG=[['','Thank you for visiting Roujla Soft.'],['h','Your perfect program, in one trusted place'],['','ROUJLA soft is an organized directory of more than 800 programs for Windows and macOS. Every program opens on the vendor’s own website. Some links may be affiliate links, and this is explained in the disclosure.'],['h','How it works'],['','1. Search or browse. Pick Windows or macOS, type a name in the search bar or choose a category.'],['','2. Check the details. Hover over any program to see its name and a short description before you decide.'],['','3. Download or open the side page. Click any program to download it directly; raise the SIDE PAGE lever to open the vendor page instead. The AFF ONLY lever shows affiliate programs only.'],['','4. Install several at once. Pull the lever at the top, select your programs, then press DIRECT INSTALL to download one installer for the ones it supports.'],['h','Why choose your paid software through us?'],['','• We save you the search. The Recommended section gathers leading security, password and backup tools in one place.'],['','• We point out what you might miss. First-year price and renewal price often differ, and we highlight trial or refund periods when available.'],['','• You buy from the official source. Payment happens on the vendor’s own site at its listed price. You pay nothing extra through us.'],['','• You support a site built for you. If you buy through our links, we may earn a commission from the vendor at no extra cost to you.'],['','Get started: choose your program, or open Recommended and compare the options.'],['','Disclosure: links on this site may be affiliate links, including links to free programs. We may earn a commission if you buy through them, at no extra cost to you.']];
+const SEG=[['','Thank you for visiting Roujla Soft.'],['h','Your perfect program, in one trusted place'],['','ROUJLA soft is an organized directory of more than 800 programs for Windows and macOS. Every program opens on the vendor’s own website. Some links may be affiliate links, and this is explained in the disclosure.'],['h','How it works'],['','1. Search or browse. Pick Windows or macOS, type a name in the search bar or choose a category.'],['','2. Check the details. Hover over any program to see its name and a short description before you decide.'],['','3. Download or open the side page. Click any program to download it directly; raise the SIDE PAGE lever to open the vendor page instead. The AFF ONLY lever shows affiliate programs only.'],['','4. Download or install several at once. Pull the lever at the top, select your programs, then press OK to download direct files, or DIRECT INSTALL to get one installer covering every selected program.'],['h','Why choose your paid software through us?'],['','• We save you the search. The Recommended section gathers leading security, password and backup tools in one place.'],['','• We point out what you might miss. First-year price and renewal price often differ, and we highlight trial or refund periods when available.'],['','• You buy from the official source. Payment happens on the vendor’s own site at its listed price. You pay nothing extra through us.'],['','• You support a site built for you. If you buy through our links, we may earn a commission from the vendor at no extra cost to you.'],['','Get started: choose your program, or open Recommended and compare the options.'],['','Disclosure: links on this site may be affiliate links, including links to free programs. We may earn a commission if you buy through them, at no extra cost to you.']];
 const spk=t=>t.replace(/^\d\. /,m=>['','One. ','Two. ','Three. ','Four. '][+m[0]]).replace(/^• /,'').replace('DIRECT INSTALL','Direct Install');
 const win=document.createElement('div');win.id='hlpWin';
 win.innerHTML='<div class="hw-in"><svg id="hwAv" viewBox="0 0 120 120"><defs><clipPath id="hwC"><circle cx="60" cy="60" r="58"/></clipPath></defs><g clip-path="url(#hwC)"><rect width="120" height="120" fill="#0b2236"/><path d="M14 130C14 98 106 98 106 130Z" fill="#facc15"/><rect x="50" y="86" width="20" height="16" fill="#e8b996"/><path d="M32 62C26 94 32 108 40 112L40 64Z" fill="#3b2314"/><path d="M88 62C94 94 88 108 80 112L80 64Z" fill="#3b2314"/><ellipse cx="60" cy="62" rx="26" ry="30" fill="#f1c9a5"/><path d="M33 60C28 18 92 18 87 60C82 40 38 40 33 60Z" fill="#3b2314"/><ellipse class="hwEye" cx="50" cy="63" rx="3" ry="4" fill="#1f2937"/><ellipse class="hwEye" cx="70" cy="63" rx="3" ry="4" fill="#1f2937"/><path d="M45 55Q50 52 55 55M65 55Q70 52 75 55" stroke="#3b2314" stroke-width="1.6" fill="none"/><ellipse id="hwMouth" cx="60" cy="80" rx="7" ry="2" fill="#9f1239"/><path d="M29 62C28 22 92 22 91 62" stroke="#38bdf8" stroke-width="3" fill="none"/><rect x="24" y="56" width="8" height="14" rx="3" fill="#38bdf8"/><rect x="88" y="56" width="8" height="14" rx="3" fill="#38bdf8"/><path d="M28 68Q30 84 52 86" stroke="#38bdf8" stroke-width="2" fill="none"/></g></svg><div class="hw-t" id="hwT"></div><div class="hw-h">CLICK ANYWHERE TO CLOSE</div></div>';
